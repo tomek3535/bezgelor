@@ -10120,7 +10120,7 @@ first; everything after them is ours and gives way to any recording of the event
 - **The explorers of Tanglevine Village** (2027-01-02): whom a player of "Explorer Extraction" (7732, Exile) and "Blown Cover" (7733,
   Dominion) sees in the twelve Tanglevine Cages (Creature2 38508) of Farside's Bio-Dome 4, and what the opening of one does. Before, 27
   copies of an explorer of Thayd (19995) and 25 of the Dominion's first one (38497) stood in the village for everybody, whatever the
-  player had done, and an opened cage went from view with nobody in it or out of it.
+  player had done, and an opened cage had nobody in it or let out of it.
   - From a recording of 7733 in two parts, 2018 ([31](https://www.youtube.com/watch?v=5VBcHQuKVWI&t=3492), 58:12 to 58:42;
     [32](https://www.youtube.com/watch?v=mm8JomJ9FDI&t=27), 0:27 to 1:24): an explorer of the player's side stands in the shut cages and
     calls. The door flies up as the 3 s cast ends and stays up; the explorer is still inside 1.1 s later and thanks the player 0.7
@@ -10137,7 +10137,7 @@ first; everything after them is ours and gives way to any recording of the event
   - Not placed: a fourth place of both sides (1173, -1440), whose height is not known, and one (1096, -1566) with two floors to
     choose from.
   Where: `Scripts.TanglevineCages`, `designed_scenery.json` (`prerequisite_id`, `checklist_of`), `Quest.ChecklistIndex`,
-  `Zone.VisibilityGates.checklist_hidden/4`, `PlayerQuests.kept_when_used?/1`. Status: reference (what the recording and the tables show),
+  `Zone.VisibilityGates.checklist_hidden/4`. Status: reference (what the recording and the tables show),
   derived (the places, the way out), guess (the designed values).
 - **The traps of the Dustrunner Debris** (2027-01-02): what a search of the wreckage (Creature2 27950) of "Into the Void" (6178, Exile;
   6516, Dominion) on Farside springs. Before, all four kinds stood in it from the start, harmless, and a search did nothing.
@@ -10148,7 +10148,7 @@ first; everything after them is ours and gives way to any recording of the event
     its circle shows, the small ones after 2 s, and the flames burn at once, for 5 s; the single flamethrower does not turn, the five turn
     to the left, once round in about 2.5 s.
   - From the client's tables: the units (28306, 28309, 28310, 28322) and their spells (32913, 32915, 32914, 32917), which have 40 %, 75 %, 10 % and
-    40 % of the health a hit.
+    40 % of the health a hit; the mines' spells take their units away half a second after the blast.
   - Derived: the places, from the archive's sightings round the wreckage: 28306 and 28310 on it, 28309 on it or 12 m from it, 28322 10 m
     from it, both rings a fifth of a circle apart with one straight to the north (-z).
   - Designed: that a search springs each kind as often as those twelve did, and none once in twelve; the half second; that the traps are there

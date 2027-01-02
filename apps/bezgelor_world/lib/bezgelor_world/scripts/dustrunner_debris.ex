@@ -15,8 +15,8 @@ defmodule BezgelorWorld.Scripts.DustrunnerDebris do
     * `:mine_and_flamethrowers` - one of those on it, and five Exploding Flamethrower Traps (28322) 10 m round it, which look
       at it first and turn to the left, two turns in the 5 s they burn: 32917, 5 m ahead, 40 % every half second. Seen three times.
 
-  Which one comes is drawn as often as the recordings have it (`chances/0`). The flamethrowers burn as they appear, though their
-  spells have a cast time. The traps are there for everybody, as what a spell hits is. The credit is the general rules'.
+  Which one comes is drawn as often as the recordings have it (`chances/0`). The mines go with their blast, by a row of their own
+  spells. The traps are there for everybody, as what a spell hits is. The credit is the general rules'.
   """
   use BezgelorWorld.Script, map: 1421
 
@@ -30,11 +30,12 @@ defmodule BezgelorWorld.Scripts.DustrunnerDebris do
   # The search's end to the trap: 0.5 to 0.8 s in the recordings, with the client's time to draw a new unit in it.
   @spring_ms 500
 
-  @mine %{unit: 28_306, spell: 32_913, gone_ms: 3_500, cast: []}
-  @small_mine %{unit: 28_309, spell: 32_915, gone_ms: 2_500, cast: []}
-  # (the recording's flames are out 5.2 s after they start, and the unit is gone within the second)
-  @flamethrower %{unit: 28_310, spell: 32_914, gone_ms: 5_750, cast: [instant: true]}
-  @turning %{unit: 28_322, spell: 32_917, gone_ms: 5_750, cast: [instant: true, turning: true]}
+  @mine %{unit: 28_306, spell: 32_913, cast: []}
+  @small_mine %{unit: 28_309, spell: 32_915, cast: []}
+  @flamethrower %{unit: 28_310, spell: 32_914, cast: []}
+  @turning %{unit: 28_322, spell: 32_917, cast: [turning: true]}
+  # The recording's flames are out 5.2 s after they start, and the unit is gone within the second.
+  @burnt_out_ms 5_750
 
   @ring_metres 12.0
   @turning_metres 10.0
@@ -79,21 +80,22 @@ defmodule BezgelorWorld.Scripts.DustrunnerDebris do
   defp spring(_trap, _at, _position, nil), do: :ok
   defp spring(:mine, at, position, _player), do: lay(@mine, at, [{position, 0.0}])
 
-  defp spring(:flamethrower, at, position, player),
-    do: lay(@flamethrower, at, [{position, yaw(position, player.position)}])
-
   defp spring(:ring, at, position, _player),
     do: lay(@small_mine, at, for(place <- ring(position, @ring_metres), do: {place, 0.0}))
 
+  defp spring(:flamethrower, at, position, player),
+    do: burn(@flamethrower, at, [{position, yaw(position, player.position)}])
+
   defp spring(:mine_and_flamethrowers, at, position, _player) do
+    places = for place <- ring(position, @turning_metres), do: {place, yaw(place, position)}
+
     lay(@small_mine, at, [{position, 0.0}]) ++
-      lay(
-        @turning,
-        at,
-        for(place <- ring(position, @turning_metres), do: {place, yaw(place, position)})
-      ) ++
+      burn(@turning, at, places) ++
       for(n <- 0..(@turn_steps - 1), do: {:timer, {:turn, tag(@turning, at), n}, n * @turn_ms})
   end
+
+  defp burn(trap, at, places),
+    do: lay(trap, at, places) ++ [{:timer, {:gone, tag(trap, at)}, @burnt_out_ms}]
 
   defp lay(trap, at, places) do
     tag = tag(trap, at)
@@ -104,8 +106,7 @@ defmodule BezgelorWorld.Scripts.DustrunnerDebris do
     ) ++
       [
         {:set_flags, {:spawned, tag}, @inert},
-        {:cast, {:spawned, tag}, trap.spell, nil, trap.cast},
-        {:timer, {:gone, tag}, trap.gone_ms}
+        {:cast, {:spawned, tag}, trap.spell, nil, trap.cast}
       ]
   end
 

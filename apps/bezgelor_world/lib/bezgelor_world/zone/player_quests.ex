@@ -3392,10 +3392,6 @@ defmodule BezgelorWorld.Zone.PlayerQuests do
   # are picked up.
   def kept_when_used?(33_699), do: true
 
-  # The Tanglevine Cages of "Explorer Extraction" (7732) and "Blown Cover" (7733): in a recording of the quest the opened
-  # ones stay, their doors up, while the player opens the others (the client's first animation priority reads the bit).
-  def kept_when_used?(38_508), do: true
-
   # The Info Column of "Escape from Junction Snowshadow" (5112): in two recordings of the quest it stays as it is once the code
   # has been entered. The chopper on the roof stays too (ours), for a player who comes back to it from the middle of its scene.
   def kept_when_used?(creature_id) when creature_id in [20_626, 52_811], do: true

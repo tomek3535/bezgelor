@@ -5,8 +5,8 @@ defmodule BezgelorWorld.Scripts.TanglevineCages do
   shows it ([FlamingGnats 31](https://www.youtube.com/watch?v=5VBcHQuKVWI&t=3492), 58:12 to 58:42;
   [32](https://www.youtube.com/watch?v=mm8JomJ9FDI&t=27), 0:27 to 1:06). The credit is the general rules'.
 
-    * **The cage** opens its door and stays so. The client draws that by itself (Creature2 38508's first animation priority
-      reads the cage's bit of the step), as long as it has the unit (`Zone.PlayerQuests.kept_when_used?/1`).
+    * **The cage** opens its door and stays so. The client draws that by itself: Creature2 38508's first animation priority
+      reads the cage's bit of the step.
     * **The explorer** stands in the shut cage for every player who still has it to open (`prerequisite_id` and
       `checklist_of` in `designed_scenery.json`). Once it is open, one the player alone sees stands in its place, thanks them
       about a second after the door and runs off.
