@@ -33,6 +33,8 @@ defmodule BezgelorWorld.Quest.TanglevineCagesTest do
 
   # An explorer stands within 1.5 m of the middle of the twelve cages.
   @in_cage 1.5
+  # Where the recording's stands, on the ridge left of the waterfall (1:22), as the client shows that place.
+  @filmed {1173.0, -957.73, -1440.0}
 
   setup do
     zone =
@@ -65,7 +67,11 @@ defmodule BezgelorWorld.Quest.TanglevineCagesTest do
 
       for p <- free ++ [freed] do
         seen = explorers(c, p)
-        assert length(seen) >= 13, "#{length(seen)} explorers on the cliffs"
+        assert length(seen) >= 14, "#{length(seen)} explorers on the cliffs"
+
+        assert Enum.any?(seen, &(Context.distance(&1.entity.position, @filmed) < 1.0)),
+               "nobody where the recording has one"
+
         assert strangers(seen, side) == []
 
         assert Enum.all?(seen, &(nearest(&1, cages) > 10.0)),

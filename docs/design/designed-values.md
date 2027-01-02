@@ -10129,13 +10129,13 @@ first; everything after them is ours and gives way to any recording of the event
   - From the client's tables: a cage is shut with somebody in it under Prerequisite 14877, which is 14957 for the Exiles and 14958 for
     the Dominion (7720 or 7721 done and the cage not opened), each with the cage's own bit. The lines of the explorers at large (gossip sets
     743 to 745) ask 15791 and 15794: both of the side's quests to do, or both done. The explorers' gates are these four.
-  - Derived: the places. The archive saw each side's explorers at the cages, and both sides' at twelve places on the cliffs and in the jungle,
-    the same to the metre, with three more that one side alone saw. The way out: the archive has single sightings on the line straight out
+  - Derived: the places. The archive saw each side's explorers at the cages, and both sides' at thirteen places on the cliffs and in the
+    jungle, the same to the metre, with three more that one side alone saw. The one of the recording stands at the thirteenth (1173,
+    -957.7, -1440), on the ridge left of the waterfall. The way out: the archive has single sightings on the line straight out
     of five of the doors, 2 to 4 m out, and two 10 and 25 m out, and the ground is clear for 24 m before all twelve.
   - Designed: which of a side's three explorers stands where, and which way those at large look; the line after 0.7 s, the run after 1.5 s
     at 8 m/s, as in Freedom at Snowshadow, and the end of it after 20 m; that the six lines are equally likely.
-  - Not placed: a fourth place of both sides (1173, -1440), whose height is not known, and one (1096, -1566) with two floors to
-    choose from.
+  - Not placed: one more place of both sides (1096, -1566), which has two floors to choose from.
   Where: `Scripts.TanglevineCages`, `designed_scenery.json` (`prerequisite_id`, `checklist_of`), `Quest.ChecklistIndex`,
   `Zone.VisibilityGates.checklist_hidden/4`. Status: reference (what the recording and the tables show),
   derived (the places, the way out), guess (the designed values).

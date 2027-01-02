@@ -18181,6 +18181,33 @@
   },
   {
    "world_id": 1421,
+   "creature_id": 38496,
+   "entity_type": 0,
+   "position": [
+    1173.0,
+    -957.73,
+    -1440.0
+   ],
+   "rotation": [
+    0.6928,
+    0.0,
+    0.0
+   ],
+   "area_id": 0,
+   "display_info": 27046,
+   "outfit_info": 0,
+   "faction1": 219,
+   "faction2": 219,
+   "level": 29,
+   "respawn_time_ms": 300000,
+   "quest_id": 7732,
+   "role": "scenery",
+   "basis": "An explorer of the Exiles at large, before 7720 is done and after 7732 is (prerequisite 15791, which the lines they have then read): the recording shows one on a rock over the village after the hand-in (https://www.youtube.com/watch?v=mm8JomJ9FDI, 1:20 to 1:24), and a caged one wishes to have \"stayed on the cliffs\". The archive saw explorers of both sides here; the height is the one at which the recording's stands, seen from its place in the client. Which of the three stands here and which way is a guess.",
+   "provenance": "derived",
+   "prerequisite_id": 15791
+  },
+  {
+   "world_id": 1421,
    "creature_id": 38497,
    "entity_type": 0,
    "position": [
@@ -18863,6 +18890,33 @@
    "quest_id": 7733,
    "role": "scenery",
    "basis": "An explorer of the Dominion at large, before 7721 is done and after 7733 is (prerequisite 15794, which the lines they have then read): the recording shows one on a rock over the village after the hand-in (https://www.youtube.com/watch?v=mm8JomJ9FDI, 1:20 to 1:24), and a caged one wishes to have \"stayed on the cliffs\". The archive saw one of this side here; the height is the client's own ground at that place. Which of the three stands here and which way is a guess.",
+   "provenance": "derived",
+   "prerequisite_id": 15794
+  },
+  {
+   "world_id": 1421,
+   "creature_id": 38498,
+   "entity_type": 0,
+   "position": [
+    1173.0,
+    -957.73,
+    -1440.0
+   ],
+   "rotation": [
+    0.6928,
+    0.0,
+    0.0
+   ],
+   "area_id": 0,
+   "display_info": 27263,
+   "outfit_info": 0,
+   "faction1": 219,
+   "faction2": 219,
+   "level": 29,
+   "respawn_time_ms": 300000,
+   "quest_id": 7733,
+   "role": "scenery",
+   "basis": "An explorer of the Dominion at large, before 7721 is done and after 7733 is (prerequisite 15794, which the lines they have then read): the recording shows one on a rock over the village after the hand-in (https://www.youtube.com/watch?v=mm8JomJ9FDI, 1:20 to 1:24), and a caged one wishes to have \"stayed on the cliffs\". The archive saw explorers of both sides here; the height is the one at which the recording's stands, seen from its place in the client. Which of the three stands here and which way is a guess.",
    "provenance": "derived",
    "prerequisite_id": 15794
   },
