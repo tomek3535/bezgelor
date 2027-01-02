@@ -146,8 +146,12 @@ defmodule BezgelorPortal.CrashReportRetentionTest do
     for path <- Path.wildcard(Path.join(root, "*/*")), do: Path.relative_to(path, root)
   end
 
-  defp keep(dir, opts, bytes \\ 4),
-    do: CrashReportRetention.keep(dir, [{"id.txt", String.duplicate("n", bytes)}], opts)
+  # The test itself is told how full the store is, not the website's own process: that one logs it once a day, so in
+  # the log of whichever test of a run fills a store first.
+  defp keep(dir, opts, bytes \\ 4) do
+    opts = Keyword.put_new(opts, :server, self())
+    CrashReportRetention.keep(dir, [{"id.txt", String.duplicate("n", bytes)}], opts)
+  end
 
   test "in a full store the oldest report of the most frequent crash makes room, and its name is forgotten" do
     frequent = [oldest | younger] = for days <- [30, 20, 10], do: report("AA", days)
