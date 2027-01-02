@@ -292,6 +292,19 @@ defmodule BezgelorData.StoreJabbitholeSpawnsTest do
   # Farming - Random Add") as creatures. They are neutral, so one that stands is a yellow dot on the
   # minimap; four recordings of the Beryl Forest and one of the Crimson Badlands show the farming nodes
   # without any.
+  test "what a player's use brings does not stand on Farside before it" do
+    # The traps a searched Dustrunner Debris springs (6178 and 6516), and the captive explorers of 7732 and 7733, who are
+    # in the cages or free by how far the player is (`designed_scenery.json`).
+    {:ok, zone} = Store.get_creature_spawns(@farside)
+    placed = Enum.frequencies_by(zone.creature_spawns ++ zone.object_spawns, & &1.creature_id)
+
+    assert Map.take(placed, [28_306, 28_309, 28_310, 28_322, 19_995, 38_497]) == %{}
+
+    # What the player uses is where it was.
+    assert placed[27_950] == 22
+    assert placed[38_508] == 12
+  end
+
   test "no plant that comes out of a harvest stands beside the farming nodes" do
     for world <- [@farside, @northern_wastes, @star_comm_basin, @crimson_badlands] do
       {:ok, zone} = Store.get_creature_spawns(world)
