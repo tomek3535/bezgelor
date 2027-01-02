@@ -97,7 +97,7 @@ defmodule BezgelorData.StoreJabbitholeSpawnsTest do
       :math.sqrt(:math.pow(x - x2, 2) + :math.pow(z - z2, 2))
     end
 
-    exile = [40_207, 40_209, 40_211, 46_149, 54_038, 54_044]
+    exile = [40_207, 40_209, 40_211, 46_149, 54_038, 54_041, 54_043, 54_044]
     dominion = [40_212, 40_215, 40_216, 46_154, 53_963, 53_964]
 
     for {warbot, own, own_side, others} <- [
@@ -303,6 +303,102 @@ defmodule BezgelorData.StoreJabbitholeSpawnsTest do
     # What the player uses is where it was.
     assert placed[27_950] == 22
     assert placed[38_508] == 12
+  end
+
+  test "what an Explorer's claim or a Settler's repair leaves does not stand on Farside before it" do
+    {:ok, zone} = Store.get_creature_spawns(@farside)
+    units = zone.creature_spawns ++ zone.object_spawns
+    placed = Enum.frequencies_by(units, & &1.creature_id)
+
+    # Of "STAKING CLAIM: Farside" (Explorer missions 1569 and 1602): the drill, the Dominion's flag and the nexuses.
+    assert Map.take(placed, [51_873, 19_962, 58_799] ++ Enum.to_list(58_802..58_806)) == %{}
+
+    # And the Soldiers' Weapons Lockbox at five of its nodes; the others stand elsewhere and stay.
+    nodes =
+      for mission <- [1569, 1602],
+          {:ok, %{objectId: area}} = Store.get(:path_missions, mission),
+          %{pathExplorerAreaId: ^area, worldLocation2Id: place} <-
+            Store.list(:path_explorer_nodes),
+          {:ok, at} = Store.get(:world_locations, place),
+          do: at
+
+    assert length(nodes) == 22
+
+    at_a_node? = fn %{position: [x, _, z]} ->
+      Enum.any?(nodes, &(:math.sqrt((x - &1.position0) ** 2 + (z - &1.position2) ** 2) < 3.0))
+    end
+
+    lockboxes = for %{creature_id: 52_716} = box <- units, do: box
+    assert length(lockboxes) == 29
+    refute Enum.any?(lockboxes, at_a_node?)
+
+    # The Exiles' and the Dominion's banner, the burning Fire Pit and the Mining Explosives; their unrepaired forms stay:
+    # a Broken Banner is the Exiles' (26306) where an Exile Banner was seen.
+    assert Map.take(placed, [26_305, 26_287, 27_394, 58_754]) == %{}
+    assert placed[26_306] == 18
+    assert placed[26_293] == 27
+    assert placed[27_391] == 2
+    assert placed[58_748] == 2
+  end
+
+  test "a Discovery of Farside is one a player can uncover" do
+    # 34655 is "Discovery - Cinematics Prop"; the indicators are 11254 to 11257 (`BezgelorWorld.Zone.Discoveries`).
+    {:ok, zone} = Store.get_creature_spawns(@farside)
+    placed = Enum.frequencies_by(zone.creature_spawns ++ zone.object_spawns, & &1.creature_id)
+    assert placed[34_655] == nil
+    assert placed[11_254] == 35
+  end
+
+  # The people of the domes, by side: the archive has all of a side's names at one place.
+  @exile_domes [40_207, 40_211, 54_038] ++ Enum.to_list(54_040..54_046)
+  @dominion_domes [40_212, 40_216] ++ Enum.to_list(53_963..53_967) ++ [54_120, 54_121, 54_124]
+
+  test "one person stands at a place in the domes of Farside, and it is one of that half's side" do
+    {:ok, zone} = Store.get_creature_spawns(@farside)
+
+    people =
+      for u <- zone.creature_spawns, u.creature_id in (@exile_domes ++ @dominion_domes), do: u
+
+    flat = fn [x, _, z], [x2, _, z2] -> :math.sqrt((x - x2) ** 2 + (z - z2) ** 2) end
+
+    together =
+      for a <- people,
+          b <- people,
+          a.id < b.id,
+          flat.(a.position, b.position) < 0.9,
+          do: a.position
+
+    assert together == []
+
+    # The Exiles' camps are in the south of the first tract, the Dominion's in the north.
+    wrong =
+      for %{position: [_, _, z]} = u <- people,
+          u.creature_id in if(z > -1540.0, do: @dominion_domes, else: @exile_domes),
+          do: {u.creature_id, u.position}
+
+    assert wrong == []
+
+    # People who talk stand 1.4 to 3 m apart: of each of these groups one was missing, of the filmed one two.
+    for {x, z} <- [
+          {1995, -1852},
+          {2935, -2034},
+          {2937, -2036},
+          {3024, -1968},
+          {3045, -2063},
+          {1912, -1173},
+          {2547, -1112},
+          {2554, -1168},
+          {2932, -1057},
+          {2933, -1055}
+        ] do
+      assert [_] = Enum.filter(people, &(flat.(&1.position, [x, 0, z]) < 0.5)), "#{x}, #{z}"
+    end
+
+    # The line the recording has at (2931, -1056) is one the Mordesh have (gossip set 1457).
+    assert Enum.any?(
+             people,
+             &(&1.creature_id in [54_041, 54_042] and flat.(&1.position, [2931, 0, -1056]) < 2.5)
+           )
   end
 
   test "no plant that comes out of a harvest stands beside the farming nodes" do

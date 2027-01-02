@@ -87,8 +87,8 @@ defmodule BezgelorWorld.Scripts.SettlerFirePitsTest do
     assert pit(zone, @lit) == []
   end
 
-  test "the script is bound to every world with a captured exhausted pit" do
-    for world <- [51, 22, 1061, 426] do
+  test "the script is bound to every world with an exhausted pit" do
+    for world <- [51, 22, 1061, 426, 1421] do
       assert {SettlerFirePits, nil} in BezgelorWorld.Script.Registry.lookup(:map, world)
     end
   end

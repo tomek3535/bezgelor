@@ -119,8 +119,8 @@ defmodule BezgelorWorld.Scripts.SettlerRepairsTest do
     refute Map.has_key?(pairs, 34_127) or Map.has_key?(pairs, 27_391)
   end
 
-  test "the script is bound to every world with a captured broken object" do
-    for world <- [22, 51, 426, 870, 990, 1061, 1387] do
+  test "the script is bound to every world with a broken object" do
+    for world <- [22, 51, 426, 870, 990, 1061, 1387, 1421] do
       assert {SettlerRepairs, nil} in BezgelorWorld.Script.Registry.lookup(:map, world)
     end
 
