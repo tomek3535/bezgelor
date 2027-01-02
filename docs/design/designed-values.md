@@ -16403,10 +16403,14 @@ step's markers adds what is still missing (`jabbithole_quest_places.json`, `tool
   `tools/spawn_importer/jabbithole_spawns.py`, `ONE_PERSON`: 70 fewer units and ten new ones). Basis: the archive's sightings, where up to
   five names share one square metre, and [a recording](https://www.youtube.com/watch?v=ykaQE59X1Jg&t=42) (2014, 0:42 to 0:45) of three
   people who talk in the Exiles' main dome, where the archive has three places within 2.2 m of each other, with four and five names each. So
-  the live servers put one of a side's people on a place, not always the same one; here it is always the same one. The speaker of the three, at (2931, -1056), is a Mordesh (54041): nobody else has the line (gossip set 1457). Elsewhere
+  the live servers put one of a side's people on a place, not always the same one; here it is always the same one. The
+  three are as the recording has them, each with the eyes on the others: the speaker at (2933, -1055), seen from behind, and the one at
+  (2932, -1057) are Mordesh women (54042: the line is one only the Mordesh have, gossip set 1457; slim, short blue hair, a white blouse, a red belt,
+  goggles), and the one at (2931, -1056) a human man with a topknot and a red belt (54045; 40207 has the same faces, but no such belt). Elsewhere
   which of a place's names stays is a guess: one that no neighbour within 4 m has, and of those the one that half of the domes has least of. At
   the ring in the Dominion's north-western dome it is the people made for that scene ("Fight Club Vignette"). Status: reference (that three
-  people stand there, and the speaker's kind), derived (one on a place, the places, the sides, the heights), guess (who stands where else, and the facing, 0).
+  people stand there, and the speaker's race), derived (who the three are, by their looks in the client beside the recording, and their facing; one on a
+  place, the places, the sides, the heights), guess (who stands where else, and the facing there, 0).
 - **What a claim, a repair or a use leaves does not stand on Farside before it** (2027-01-02). The archive saw it after somebody had brought
   it, and the import placed it for good (`WRONG_ROWS` of the same tool). All of it goes:
   - the Settler Resource Drill (51873, 8) and the Dominion Flag (19962, 7) of the Explorers' "STAKING CLAIM: Farside" (1569, 1602): two

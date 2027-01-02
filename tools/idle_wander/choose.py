@@ -171,7 +171,7 @@ STAYS = frozenset({
     (1421, 3075.0, -6248.0), (2997, -22401.0, -28429.0),                    # their walk comes near where the dead wake at a Holo-Crypt
     # In the Bio-Domes of Farside, 2.8 to 3.2 m from another of its people: in a talk of two or three (ours: a recording shows one such talk).
     (1421, 1995.0, -1855.0), (1421, 2937.0, -2036.0), (1421, 3024.0, -1968.0), (1421, 3429.0, -1962.0), (1421, 2547.0, -1112.0),
-    (1421, 3017.0, -2055.0), (1421, 3020.0, -2056.0),
+    (1421, 2546.0, -1115.0), (1421, 3017.0, -2055.0), (1421, 3020.0, -2056.0),
     # The Kinetic Enhancement Lab's middle room: a recording of the live game (https://www.youtube.com/watch?v=ZkX6_zUPNNc&t=538, 8:58 to
     # 13:26) shows on its minimap who keeps the place. The Augmented of the four corners do:
     (1658, -28745.0, -29640.0), (1658, -28734.0, -29602.0), (1658, -28691.0, -29650.0), (1658, -28692.0, -29601.0),

@@ -97,7 +97,7 @@ defmodule BezgelorData.StoreJabbitholeSpawnsTest do
       :math.sqrt(:math.pow(x - x2, 2) + :math.pow(z - z2, 2))
     end
 
-    exile = [40_207, 40_209, 40_211, 46_149, 54_038, 54_041, 54_043, 54_044]
+    exile = [40_207, 40_209, 40_211, 46_149, 54_038, 54_042, 54_043, 54_044, 54_045]
     dominion = [40_212, 40_215, 40_216, 46_154, 53_963, 53_964]
 
     for {warbot, own, own_side, others} <- [
@@ -394,11 +394,19 @@ defmodule BezgelorData.StoreJabbitholeSpawnsTest do
       assert [_] = Enum.filter(people, &(flat.(&1.position, [x, 0, z]) < 0.5)), "#{x}, #{z}"
     end
 
-    # The line the recording has at (2931, -1056) is one the Mordesh have (gossip set 1457).
-    assert Enum.any?(
-             people,
-             &(&1.creature_id in [54_041, 54_042] and flat.(&1.position, [2931, 0, -1056]) < 2.5)
-           )
+    # The recording's three: a human man and two Mordesh women, one of them the speaker (her line is the Mordesh's, gossip
+    # set 1457), each with the eyes on the middle of the group.
+    filmed = [{54_045, {2931, -1056}}, {54_042, {2932, -1057}}, {54_042, {2933, -1055}}]
+
+    for {unit, {x, z}} <- filmed do
+      assert [%{creature_id: ^unit, rotation: [yaw, _, _]}] =
+               Enum.filter(people, &(flat.(&1.position, [x, 0, z]) < 0.5)),
+             "#{unit} at #{x}, #{z}"
+
+      {to_x, to_z} = {2932 - x, -1056 - z}
+      ahead = (-:math.sin(yaw) * to_x - :math.cos(yaw) * to_z) / :math.sqrt(to_x ** 2 + to_z ** 2)
+      assert ahead > 0.7, "#{unit} at #{x}, #{z} looks away from the others"
+    end
   end
 
   test "no plant that comes out of a harvest stands beside the farming nodes" do

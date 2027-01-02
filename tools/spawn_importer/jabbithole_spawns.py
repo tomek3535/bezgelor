@@ -1454,21 +1454,24 @@ def leave_out_unseen(zone, unseen=UNSEEN):
 
 # Step 14: the people of the Bio-Domes, one on a place, by (world, their Creature2 ids): (Creature2, x, z), with y where nobody stood (the
 # client's floor there) and the way they face (radians, as the captures have it) where a recording shows it.
-DOME_PEOPLE = (40207, 40211, 54038, 54041, 54042, 54043, 54044,                 # the Exiles'
-               40212, 40216, 53963, 53964, 54120, 54121, 54124)                 # the Dominion's
+DOME_PEOPLE = (40207, 40211, 54038, 54040, 54041, 54042, 54043, 54044, 54045, 54046,   # the Exiles'
+               40212, 40216, 53963, 53964, 54120, 54121, 54124)                          # the Dominion's
 ONE_PERSON = {
     (1421, DOME_PEOPLE): [
-        # The recording (https://www.youtube.com/watch?v=ykaQE59X1Jg&t=42, 2014, an Exile, 0:42 to 0:45): three people talk. The speaker, on
-        # the first place, is a Mordesh: nobody else has the line (gossip set 1457).
-        (54041, 2931.0, -1056.0),
+        # The recording (https://www.youtube.com/watch?v=ykaQE59X1Jg&t=42, 2014, an Exile, 0:42 to 0:45): three people talk. The line in the
+        # bubble is one only the Mordesh have (gossip set 1457), and the bubble moves with the one at (2933, -1055), who is seen from behind:
+        # slim, short blue hair, a white blouse, a red belt, as 54042 has them. So has the one at (2932, -1057), with her goggles and a hand
+        # at her chin. The third, with a dark topknot, is a human man; of the two with such faces (40207, 54045) only 54045 has the red
+        # belt the recording shows. Each looks at the others.
+        (54045, 2931.0, -1056.0, None, -1.571), (54042, 2932.0, -1057.0, -714.93, 3.142),
+        (54042, 2933.0, -1055.0, -714.93, 0.785),
         # The Exiles' domes, in the south
-        (40207, 1774.0, -1016.0), (40211, 1826.0, -1051.0), (54043, 1859.0, -1159.0), (54043, 1910.0, -1174.0),
-        (40207, 1912.0, -1173.0, -728.02), (54043, 1955.0, -1190.0), (40207, 2003.0, -1218.0), (54043, 2034.0, -1222.0),
-        (54038, 2495.0, -1102.0), (54038, 2500.0, -1156.0), (54038, 2520.0, -1181.0), (40211, 2546.0, -1115.0),
-        (54044, 2547.0, -1112.0, -726.84), (54038, 2548.0, -1202.0), (54038, 2549.0, -1168.0), (54043, 2551.0, -1168.0),
-        (40207, 2554.0, -1168.0, -726.75), (54043, 2870.0, -1051.0), (54043, 2884.0, -1047.0),
-        (54043, 2932.0, -1057.0, -714.93), (54044, 2933.0, -1055.0, -714.93), (40207, 2935.0, -1108.0),
-        (40211, 2954.0, -1069.0), (54043, 2986.0, -993.0), (40211, 3024.0, -1009.0), (54044, 3043.0, -1052.0),
+        (54044, 1774.0, -1016.0), (40211, 1826.0, -1051.0), (54043, 1859.0, -1159.0), (40207, 1910.0, -1174.0),
+        (40211, 1912.0, -1173.0, -728.02), (54043, 1955.0, -1190.0), (40211, 2003.0, -1218.0), (54043, 2034.0, -1222.0),
+        (54038, 2495.0, -1102.0), (54038, 2500.0, -1156.0), (54038, 2520.0, -1181.0), (54043, 2546.0, -1115.0),
+        (54044, 2547.0, -1112.0, -726.84), (54038, 2548.0, -1202.0), (54038, 2549.0, -1168.0), (40207, 2551.0, -1168.0),
+        (40211, 2554.0, -1168.0, -726.75), (54043, 2870.0, -1051.0), (54043, 2884.0, -1047.0), (40211, 2935.0, -1108.0),
+        (54043, 2954.0, -1069.0), (54043, 2986.0, -993.0), (40211, 3024.0, -1009.0), (54044, 3043.0, -1052.0),
         (40211, 3098.0, -1079.0), (40211, 3416.0, -1184.0), (54038, 3422.0, -1137.0), (54043, 3424.0, -1135.0),
         (54038, 3455.0, -1161.0),
         # The Dominion's, in the north. 54120, 54121 and 54124 are those of the ring there ("Fight Club Vignette").
