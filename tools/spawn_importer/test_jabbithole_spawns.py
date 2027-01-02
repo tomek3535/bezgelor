@@ -143,6 +143,8 @@ class RightRows(unittest.TestCase):
     def test_the_committed_file_has_none_of_what_is_left_out(self):
         left_out = {(world, unit, part) for world, unit, right, part, _why in js.WRONG_ROWS if right is None}
         self.assertIn((2979, 59013, None), left_out)  # what an Ikthian Vent lets out does not stand there for good
+        for unit in (59661, 59663, 59665, 59666, 59667, 59668, 59669):  # nor the attackers of the moon's Overlord fights
+            self.assertIn((1421, unit, None), left_out)
         for zone in js.json.loads(js.OUT.read_text())["zone_spawns"]:
             stand = [(s["creature_id"], s["position"][2]) for s in zone["creature_spawns"] + zone["object_spawns"]]
             for world, unit, part in left_out:  # (with a part, only the sightings between these two z are out)

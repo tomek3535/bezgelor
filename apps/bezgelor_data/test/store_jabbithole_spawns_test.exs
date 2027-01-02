@@ -268,6 +268,53 @@ defmodule BezgelorData.StoreJabbitholeSpawnsTest do
     end
   end
 
+  # The moon's Overlords (9487, 9493 and 9494, both sides): a player in a war mech sets a generator on fire, and the waves
+  # come to the landing pads round it. The archive saw those attackers in the fights, and the import let them stand for good.
+  # The client calls each of them "Raid Key - Farside - Overlord ...", and recordings show nobody there before a fight.
+  describe "the three Overlord fights on Farside's moon" do
+    setup do
+      {:ok, zone} = Store.get_creature_spawns(@farside)
+      %{units: zone.creature_spawns}
+    end
+
+    for {unit, name} <- [
+          {59_661, "Overlord Accelerator"},
+          {59_663, "Overlord Probe"},
+          {59_665, "Overlord Protector"},
+          {59_666, "Overlord Defender"},
+          {59_667, "Overlord Augmentor"},
+          {59_668, "Overlord Stinger"},
+          {59_669, "Overlord Command Construct"}
+        ] do
+      test "no #{name} stands there without the fight", %{units: units} do
+        places =
+          for %{creature_id: unquote(unit), position: [x, _, z]} <- units,
+              do: {round(x), round(z)}
+
+        assert places == []
+      end
+    end
+
+    test "what else stands round the generators and on the moon stays", %{units: units} do
+      # the Farside Target Dummies within 100 m of the three generators (WorldLocation2 45442, 45444 and 45445)
+      for {generator, dummies} <- [{45_442, 6}, {45_444, 1}, {45_445, 5}] do
+        {:ok, at} = Store.get(:world_locations, generator)
+
+        near =
+          for %{creature_id: 30_002, position: [x, _, z]} <- units,
+              :math.sqrt(:math.pow(x - at.position0, 2) + :math.pow(z - at.position2, 2)) < 100.0,
+              do: {x, z}
+
+        assert length(near) == dummies, "the generator at #{generator}"
+      end
+
+      # the moon's own machines, the Equalizer Security Probes and Equalizer Protectors, and whoever stands by the way there
+      assert Enum.count(units, &(&1.creature_id == 27_760)) == 10
+      assert Enum.count(units, &(&1.creature_id == 27_761)) == 8
+      assert [_caretaker] = for(%{position: [2186.0, _, -5716.0]} = unit <- units, do: unit)
+    end
+  end
+
   test "the Northern Wastes' and the Crimson Badlands' quest givers stand there" do
     # Varynn Longstar 33952 gives They'll Thank You Later (7076); Zami Tel 35872 gives Slash And Burn (7456).
     for {world, giver} <- [{@northern_wastes, 33_952}, {@crimson_badlands, 35_872}] do
