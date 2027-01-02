@@ -267,12 +267,14 @@ defmodule BezgelorProtocol.Packets.World.ClientEntityCommandTest do
     # Guid 32 + Time 32 + TimeReset 1 + ServerControlled 1 + CommandCount 5
     @relay_header 71
 
-    # What the watchers are sent for `payload`, when the mover's clock is `offset` ms behind the entity clock.
-    defp relay(payload, offset) do
+    # What the watchers are sent for `payload`, when the mover's clock is `offset` ms behind the entity clock and the
+    # packet was `late` ms on its way.
+    defp relay(payload, offset, late \\ 0) do
       {:ok, packet} = ClientEntityCommand.read(payload)
       assert packet.complete
       clock = MoverClock.measure(nil, 0, offset)
-      EntityCommandHandler.build_server_entity_command(@unit, packet, payload, clock)
+      now = MoverClock.to_entity_time(clock, packet.time + late)
+      EntityCommandHandler.build_server_entity_command(@unit, packet, payload, clock, now)
     end
 
     # The stream as a number, first bit lowest, and a field of it.
@@ -404,6 +406,85 @@ defmodule BezgelorProtocol.Packets.World.ClientEntityCommandTest do
 
       assert field(stream(relayed), 32, 32) == 704
       assert Bitwise.bsr(stream(relayed), @relay_header) == stream(expected)
+    end
+
+    test "the packet's time is the server's as it relays, and a time still to come stays on the mover's clock" do
+      sent =
+        stream(relay(payload(1_000, [set_time(1_250), set_position({1.0, 2.0, 3.0})]), 500, 140))
+
+      assert field(sent, 32, 32) == 1_640
+      assert field(sent, @relay_header + 5, 32) == 1_750
+    end
+
+    test "no time is before the packet's, and the keys of a command stay in their order" do
+      moved = fn time, first, keys, last ->
+        payload(time, [
+          set_time(first),
+          set_position({1.0, 2.0, 3.0}),
+          keys(9, keys, 10, 48, true),
+          set_time(last)
+        ])
+      end
+
+      <<_::binary-size(8), expected::binary>> =
+        moved.(0, 9_500, [9_500, 9_501, 9_502, 9_900], 9_500)
+
+      # (what the client had kept since before its loading screen)
+      sent = stream(relay(moved.(9_000, 6_900, [7_000, 7_100, 7_200, 9_400], 9_000), 500))
+
+      assert field(sent, 32, 32) == 9_500
+      assert Bitwise.bsr(sent, @relay_header) == stream(expected)
+    end
+
+    # Packets of a real client after it came back from a teleport in its world, as it was created for a second client
+    # again: {how long after the create it was relayed, its time and its SetTime after the create, both on the entity
+    # clock}. The second client, a real one too, drew the first two standing still.
+    for {name, relayed, time, key} <- [
+          {"with a time from before the create", 1_569, 1_562, -515},
+          {"3 ms after the create by its own time, 142 ms by the server's", 142, 3, 253},
+          {"with a time from before the create, 2 s old", 2_767, 388, -2_072},
+          {"that was as good before", 3_274, 3_252, 3_345}
+        ] do
+      test "the watching client moves a unit created shortly before by a packet #{name}" do
+        create = 1_314_291
+        offset = create - 100_000
+        {relayed, time, key} = {unquote(relayed), unquote(time), unquote(key)}
+
+        packet = payload(100_000 + time, [set_time(100_000 + key), set_position({1.0, 2.0, 3.0})])
+        sent = stream(relay(packet, offset, relayed - time))
+
+        # (the client has the create and the packet 20 ms after the server sent them)
+        at =
+          client_time(
+            field(sent, @relay_header + 5, 32),
+            {create, 20},
+            {field(sent, 32, 32), relayed + 20}
+          )
+
+        assert_in_delta at, max(key, relayed) + 20, 5
+      end
+    end
+
+    # When the client has a command take effect, as it works it out (WildStar64.exe 0x14079ab90, 0x1405b4ab0 case 0):
+    # a line through the times it was sent for the unit and the moments they came, and the command's time counted from
+    # the first without a sign.
+    defp client_time(time, {t0, came0}, {t1, came1}) do
+      slope = float32((came1 - came0) / (t1 - t0))
+
+      float32(float32(Bitwise.band(time - t0, 0xFFFF_FFFF)) * slope)
+      |> trunc()
+      |> int32()
+      |> Kernel.+(came0)
+    end
+
+    defp float32(x) do
+      <<y::float-32>> = <<x::float-32>>
+      y
+    end
+
+    defp int32(x) do
+      <<y::signed-32>> = <<x::32>>
+      y
     end
   end
 

@@ -73,7 +73,7 @@ defmodule BezgelorProtocol.Packets.World.ClientEntityCommand do
 
   # `clock_bits` is where the commands' times on the client's clock start (uint32 each), and `commands_bits`
   # how long the commands are, both in bits from the first command: the relay needs them
-  # (`relayed_commands/3`).
+  # (`relayed_commands/4`).
   defstruct time: 0,
             command_count: 0,
             commands: [],
@@ -112,21 +112,41 @@ defmodule BezgelorProtocol.Packets.World.ClientEntityCommand do
   The times are SetTime's and those of the keys (SetPositionKeys and the others): the client puts every one of them
   through the unit's clock (WildStar64.exe 0x1405b4ab0 case 0, 0x140783910, 0x140786b60). The time offsets of
   the path, spline and key commands are durations.
+
+  No time is before `earliest`: the client counts a time from the oldest it has for the unit without a sign, so one
+  before the unit's create comes out hours ahead, and the unit stands still till then (0x1405b4ab0 case 0,
+  0x140783910). The keys of one command stay one after the other.
   """
-  @spec relayed_commands(t(), binary(), (non_neg_integer() -> non_neg_integer())) ::
-          {non_neg_integer(), non_neg_integer()}
-  def relayed_commands(%__MODULE__{complete: true} = packet, payload, to_time) do
+  @spec relayed_commands(
+          t(),
+          binary(),
+          (non_neg_integer() -> non_neg_integer()),
+          non_neg_integer()
+        ) :: {non_neg_integer(), non_neg_integer()}
+  def relayed_commands(%__MODULE__{complete: true} = packet, payload, to_time, earliest) do
     <<_header::binary-size(@header_bytes), commands::binary>> = payload
     commands = :binary.decode_unsigned(commands, :little) &&& (1 <<< packet.commands_bits) - 1
 
-    commands =
-      Enum.reduce(packet.clock_bits, commands, fn at, commands ->
+    {commands, _} =
+      Enum.reduce(packet.clock_bits, {commands, nil}, fn at, {commands, before} ->
         time = commands >>> at &&& 0xFFFF_FFFF
-        commands + ((to_time.(time) - time) <<< at)
+
+        # (the keys of a command are 32 bits apart, and no other two times are)
+        earliest =
+          case before do
+            {bit, sent} when bit + 32 == at -> later(earliest, sent + 1 &&& 0xFFFF_FFFF)
+            _ -> earliest
+          end
+
+        sent = later(to_time.(time), earliest)
+        {commands + ((sent - time) <<< at), {at, sent}}
       end)
 
     {commands, packet.commands_bits}
   end
+
+  # The later of two uint32 times, which wrap.
+  defp later(a, b), do: if((a - b &&& 0xFFFF_FFFF) < 0x8000_0000, do: a, else: b)
 
   @doc "Last position in the packet, if any."
   @spec position(t()) :: {float(), float(), float()} | nil

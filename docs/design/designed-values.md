@@ -22726,6 +22726,14 @@ cluster for Bezgelor and Arboria. Measured 2026-12-10 on the unchanged defaults:
 - **A measurement more than 10 s above the offset is a client clock that was set back, and is taken as it is.** A late
   packet keeps its place in time instead. Basis: guess (longer than a connection stalls and lives on). Where:
   `BezgelorCore.MoverClock` `@clock_set_back_ms`. Status: guess.
+- **A relayed packet's own time is the server's as it relays, and no time in it is before that.** The watching client
+  draws a line through the last 16 pairs of a packet's time and the moment it came (0x14079ab90) and puts each command
+  on it, counted without a sign from the oldest of them (0x1405b4ab0 case 0, 0x140783910). With the mover's time there,
+  a packet 142 ms after the create that said 3 ms made the unit's clock run 47 times too fast, and a time from before
+  the create (what a client kept over the loading screen of a teleport) came out hours ahead: the unit stood still
+  (issue #2869). Basis: derived (the client's code and two real clients, 2027-01-02). A time held back to the packet's is
+  one that was already past. Where: `EntityCommandHandler.build_server_entity_command/5`,
+  `ClientEntityCommand.relayed_commands/4`. Test: `client_entity_command_test.exs`. Status: derived.
 - **A movement packet longer than 8,192 bytes is not relayed.** The longest one seen from a client is 334 bytes. Basis:
   chosen, about 25 times that. Where: `EntityCommandHandler` `@longest_relayed_bytes`. Test: `movement_viewers_test.exs`.
   Status: designed.

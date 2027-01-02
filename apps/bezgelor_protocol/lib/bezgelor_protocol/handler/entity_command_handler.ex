@@ -475,17 +475,27 @@ defmodule BezgelorProtocol.Handler.EntityCommandHandler do
   # ServerEntityCommand: Guid u32, Time u32, TimeReset bit, ServerControlled bit,
   # CommandCount 5 bits, then commands. The client's commands use the same encoding, so they are
   # appended as they are - continuing at bit 71, with no padding (NexusForever never
-  # aligns) - but for their times. Those, and the packet's, are on the mover's own clock and go on the entity
+  # aligns) - but for their times. Those are on the mover's own clock and go on the entity
   # clock, the one the unit was created with: a client that is sent both for one unit drops the
   # mover's (`BezgelorCore.MoverClock`).
+  #
+  # The packet's own time is the server's as it relays, not the mover's. The watching client takes it, with the moment
+  # the packet came, for a point of the unit's clock (0x14079ab90): one that lay 140 ms on the way, 3 ms after the
+  # create by the mover's time, made that clock run 47 times too fast, and the unit stood still for 12 s.
   @doc false
-  def build_server_entity_command(entity_guid, packet, payload, %MoverClock{} = clock) do
+  def build_server_entity_command(
+        entity_guid,
+        packet,
+        payload,
+        %MoverClock{} = clock,
+        now \\ EntityClock.now()
+      ) do
     to_time = &MoverClock.to_entity_time(clock, &1)
-    {commands, bits} = ClientEntityCommand.relayed_commands(packet, payload, to_time)
+    {commands, bits} = ClientEntityCommand.relayed_commands(packet, payload, to_time, now)
 
     PacketWriter.new()
     |> PacketWriter.write_uint32(entity_guid)
-    |> PacketWriter.write_uint32(to_time.(packet.time))
+    |> PacketWriter.write_uint32(now)
     |> PacketWriter.write_bits(0, 1)
     |> PacketWriter.write_bits(0, 1)
     |> PacketWriter.write_bits(packet.command_count, 5)
