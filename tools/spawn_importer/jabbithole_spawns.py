@@ -925,7 +925,8 @@ WRONG_ROWS = [
     (1421, 28119, None, None, "\"Darkspur Doubledealer\" at the same stops: the escort's ambushes, which its script brings"),
     (1421, 28120, None, (-6095.0, -5990.0), "\"Darkspur Swindler\" there: the same; those of the caves stay"),
     (1421, 28309, None, None, "\"Multi Explosive Trap\" at the same stops: the escort's; the others are those a searched Dustrunner "
-                              "Debris springs, 12 m round one or on it (see 28306)"),
+                              "Debris springs, 12 m round one or on it (see 28306), and one alone on Asteroid 3C48, where no wreckage "
+                              "is: the client's text gives the unit to 6178 alone"),
     (1421, 28483, None, None, "\"Darkspur Destroyerbot\", the escort's boss, which its script brings"),
     (1421, 28493, None, None, "\"Battlebot Trap - Q6182\": the boss's traps, the same"),
     (1421, 28494, None, None, "\"Battlebot Flamethrower\" at the second stop of each way: the escort's, the same"),
