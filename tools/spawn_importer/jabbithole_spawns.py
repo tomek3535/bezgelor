@@ -1076,6 +1076,9 @@ WRONG_ROWS = [
     (1421, 26287, None, None, "the Dominion Banner, the same: all 12"),
     (1421, 27394, None, None, "a burning Fire Pit, which a Settler makes of a cold one (27391; BezgelorWorld.Scripts.SettlerFirePits): "
                               "both stood in one"),
+    (1421, 34655, 11254, None, "\"Discovery - Cinematics Prop\", the lowest id of the name that fits: no capture has it, and a player can do nothing "
+                               "with it. 11254 is \"Discovery - Tier 1 - Indicator\", which the captures have most and the three other worlds of "
+                               "this file have too; that it is tier 1 here is a guess"),
     (1421, 58754, None, None, "\"Mining Explosives\", in both of Farside's Strip Mining Gears (58748): what a Settler's use of one "
                               "brings"),
 ]

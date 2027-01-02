@@ -72510,7 +72510,7 @@
     {
      "id": 3300,
      "entity_type": 0,
-     "creature_id": 34655,
+     "creature_id": 11254,
      "quest_checklist_idx": 0,
      "position": [
       3319.0,
@@ -72523,7 +72523,7 @@
       0.0
      ],
      "area_id": 0,
-     "display_info": 27451,
+     "display_info": 22968,
      "outfit_info": 0,
      "faction1": 219,
      "faction2": 219,
@@ -72533,7 +72533,7 @@
     {
      "id": 3301,
      "entity_type": 0,
-     "creature_id": 34655,
+     "creature_id": 11254,
      "quest_checklist_idx": 0,
      "position": [
       3368.0,
@@ -72546,7 +72546,7 @@
       0.0
      ],
      "area_id": 0,
-     "display_info": 27451,
+     "display_info": 22968,
      "outfit_info": 0,
      "faction1": 219,
      "faction2": 219,
@@ -72556,7 +72556,7 @@
     {
      "id": 3302,
      "entity_type": 0,
-     "creature_id": 34655,
+     "creature_id": 11254,
      "quest_checklist_idx": 0,
      "position": [
       3479.0,
@@ -72569,7 +72569,7 @@
       0.0
      ],
      "area_id": 0,
-     "display_info": 27451,
+     "display_info": 22968,
      "outfit_info": 0,
      "faction1": 219,
      "faction2": 219,
@@ -72579,7 +72579,7 @@
     {
      "id": 3303,
      "entity_type": 0,
-     "creature_id": 34655,
+     "creature_id": 11254,
      "quest_checklist_idx": 0,
      "position": [
       3516.0,
@@ -72592,7 +72592,7 @@
       0.0
      ],
      "area_id": 0,
-     "display_info": 27451,
+     "display_info": 22968,
      "outfit_info": 0,
      "faction1": 219,
      "faction2": 219,
@@ -72602,7 +72602,7 @@
     {
      "id": 3304,
      "entity_type": 0,
-     "creature_id": 34655,
+     "creature_id": 11254,
      "quest_checklist_idx": 0,
      "position": [
       3663.0,
@@ -72615,7 +72615,7 @@
       0.0
      ],
      "area_id": 0,
-     "display_info": 27451,
+     "display_info": 22968,
      "outfit_info": 0,
      "faction1": 219,
      "faction2": 219,
@@ -72625,7 +72625,7 @@
     {
      "id": 3305,
      "entity_type": 0,
-     "creature_id": 34655,
+     "creature_id": 11254,
      "quest_checklist_idx": 0,
      "position": [
       3765.0,
@@ -72638,7 +72638,7 @@
       0.0
      ],
      "area_id": 0,
-     "display_info": 27451,
+     "display_info": 22968,
      "outfit_info": 0,
      "faction1": 219,
      "faction2": 219,
@@ -72648,7 +72648,7 @@
     {
      "id": 3306,
      "entity_type": 0,
-     "creature_id": 34655,
+     "creature_id": 11254,
      "quest_checklist_idx": 0,
      "position": [
       3872.0,
@@ -72661,7 +72661,7 @@
       0.0
      ],
      "area_id": 0,
-     "display_info": 27451,
+     "display_info": 22968,
      "outfit_info": 0,
      "faction1": 219,
      "faction2": 219,
@@ -72671,7 +72671,7 @@
     {
      "id": 3307,
      "entity_type": 0,
-     "creature_id": 34655,
+     "creature_id": 11254,
      "quest_checklist_idx": 0,
      "position": [
       4020.0,
@@ -72684,7 +72684,7 @@
       0.0
      ],
      "area_id": 0,
-     "display_info": 27451,
+     "display_info": 22968,
      "outfit_info": 0,
      "faction1": 219,
      "faction2": 219,
@@ -72694,7 +72694,7 @@
     {
      "id": 3308,
      "entity_type": 0,
-     "creature_id": 34655,
+     "creature_id": 11254,
      "quest_checklist_idx": 0,
      "position": [
       4083.0,
@@ -72707,7 +72707,7 @@
       0.0
      ],
      "area_id": 0,
-     "display_info": 27451,
+     "display_info": 22968,
      "outfit_info": 0,
      "faction1": 219,
      "faction2": 219,
@@ -72717,7 +72717,7 @@
     {
      "id": 3309,
      "entity_type": 0,
-     "creature_id": 34655,
+     "creature_id": 11254,
      "quest_checklist_idx": 0,
      "position": [
       4090.0,
@@ -72730,7 +72730,7 @@
       0.0
      ],
      "area_id": 0,
-     "display_info": 27451,
+     "display_info": 22968,
      "outfit_info": 0,
      "faction1": 219,
      "faction2": 219,
@@ -72740,7 +72740,7 @@
     {
      "id": 3310,
      "entity_type": 0,
-     "creature_id": 34655,
+     "creature_id": 11254,
      "quest_checklist_idx": 0,
      "position": [
       4170.0,
@@ -72753,7 +72753,7 @@
       0.0
      ],
      "area_id": 0,
-     "display_info": 27451,
+     "display_info": 22968,
      "outfit_info": 0,
      "faction1": 219,
      "faction2": 219,
@@ -72763,7 +72763,7 @@
     {
      "id": 3311,
      "entity_type": 0,
-     "creature_id": 34655,
+     "creature_id": 11254,
      "quest_checklist_idx": 0,
      "position": [
       4197.0,
@@ -72776,7 +72776,7 @@
       0.0
      ],
      "area_id": 0,
-     "display_info": 27451,
+     "display_info": 22968,
      "outfit_info": 0,
      "faction1": 219,
      "faction2": 219,
@@ -72786,7 +72786,7 @@
     {
      "id": 3312,
      "entity_type": 0,
-     "creature_id": 34655,
+     "creature_id": 11254,
      "quest_checklist_idx": 0,
      "position": [
       4197.0,
@@ -72799,7 +72799,7 @@
       0.0
      ],
      "area_id": 0,
-     "display_info": 27451,
+     "display_info": 22968,
      "outfit_info": 0,
      "faction1": 219,
      "faction2": 219,
@@ -72809,7 +72809,7 @@
     {
      "id": 3313,
      "entity_type": 0,
-     "creature_id": 34655,
+     "creature_id": 11254,
      "quest_checklist_idx": 0,
      "position": [
       4203.0,
@@ -72822,7 +72822,7 @@
       0.0
      ],
      "area_id": 0,
-     "display_info": 27451,
+     "display_info": 22968,
      "outfit_info": 0,
      "faction1": 219,
      "faction2": 219,
@@ -72832,7 +72832,7 @@
     {
      "id": 3314,
      "entity_type": 0,
-     "creature_id": 34655,
+     "creature_id": 11254,
      "quest_checklist_idx": 0,
      "position": [
       4265.0,
@@ -72845,7 +72845,7 @@
       0.0
      ],
      "area_id": 0,
-     "display_info": 27451,
+     "display_info": 22968,
      "outfit_info": 0,
      "faction1": 219,
      "faction2": 219,
@@ -87598,7 +87598,7 @@
     {
      "id": 4095,
      "entity_type": 0,
-     "creature_id": 34655,
+     "creature_id": 11254,
      "quest_checklist_idx": 0,
      "position": [
       955.0,
@@ -87611,7 +87611,7 @@
       0.0
      ],
      "area_id": 0,
-     "display_info": 27451,
+     "display_info": 22968,
      "outfit_info": 0,
      "faction1": 219,
      "faction2": 219,
@@ -87621,7 +87621,7 @@
     {
      "id": 4096,
      "entity_type": 0,
-     "creature_id": 34655,
+     "creature_id": 11254,
      "quest_checklist_idx": 0,
      "position": [
       1056.0,
@@ -87634,7 +87634,7 @@
       0.0
      ],
      "area_id": 0,
-     "display_info": 27451,
+     "display_info": 22968,
      "outfit_info": 0,
      "faction1": 219,
      "faction2": 219,
@@ -87644,7 +87644,7 @@
     {
      "id": 4097,
      "entity_type": 0,
-     "creature_id": 34655,
+     "creature_id": 11254,
      "quest_checklist_idx": 0,
      "position": [
       1354.0,
@@ -87657,7 +87657,7 @@
       0.0
      ],
      "area_id": 0,
-     "display_info": 27451,
+     "display_info": 22968,
      "outfit_info": 0,
      "faction1": 219,
      "faction2": 219,
@@ -87667,7 +87667,7 @@
     {
      "id": 4098,
      "entity_type": 0,
-     "creature_id": 34655,
+     "creature_id": 11254,
      "quest_checklist_idx": 0,
      "position": [
       1419.0,
@@ -87680,7 +87680,7 @@
       0.0
      ],
      "area_id": 0,
-     "display_info": 27451,
+     "display_info": 22968,
      "outfit_info": 0,
      "faction1": 219,
      "faction2": 219,
@@ -87690,7 +87690,7 @@
     {
      "id": 4099,
      "entity_type": 0,
-     "creature_id": 34655,
+     "creature_id": 11254,
      "quest_checklist_idx": 0,
      "position": [
       1585.0,
@@ -87703,7 +87703,7 @@
       0.0
      ],
      "area_id": 0,
-     "display_info": 27451,
+     "display_info": 22968,
      "outfit_info": 0,
      "faction1": 219,
      "faction2": 219,
@@ -87713,7 +87713,7 @@
     {
      "id": 4100,
      "entity_type": 0,
-     "creature_id": 34655,
+     "creature_id": 11254,
      "quest_checklist_idx": 0,
      "position": [
       1648.0,
@@ -87726,7 +87726,7 @@
       0.0
      ],
      "area_id": 0,
-     "display_info": 27451,
+     "display_info": 22968,
      "outfit_info": 0,
      "faction1": 219,
      "faction2": 219,
@@ -87736,7 +87736,7 @@
     {
      "id": 4101,
      "entity_type": 0,
-     "creature_id": 34655,
+     "creature_id": 11254,
      "quest_checklist_idx": 0,
      "position": [
       1729.0,
@@ -87749,7 +87749,7 @@
       0.0
      ],
      "area_id": 0,
-     "display_info": 27451,
+     "display_info": 22968,
      "outfit_info": 0,
      "faction1": 219,
      "faction2": 219,
@@ -87759,7 +87759,7 @@
     {
      "id": 4102,
      "entity_type": 0,
-     "creature_id": 34655,
+     "creature_id": 11254,
      "quest_checklist_idx": 0,
      "position": [
       1976.0,
@@ -87772,7 +87772,7 @@
       0.0
      ],
      "area_id": 0,
-     "display_info": 27451,
+     "display_info": 22968,
      "outfit_info": 0,
      "faction1": 219,
      "faction2": 219,
@@ -87782,7 +87782,7 @@
     {
      "id": 4103,
      "entity_type": 0,
-     "creature_id": 34655,
+     "creature_id": 11254,
      "quest_checklist_idx": 0,
      "position": [
       2051.0,
@@ -87795,7 +87795,7 @@
       0.0
      ],
      "area_id": 0,
-     "display_info": 27451,
+     "display_info": 22968,
      "outfit_info": 0,
      "faction1": 219,
      "faction2": 219,
@@ -87805,7 +87805,7 @@
     {
      "id": 4104,
      "entity_type": 0,
-     "creature_id": 34655,
+     "creature_id": 11254,
      "quest_checklist_idx": 0,
      "position": [
       2121.0,
@@ -87818,7 +87818,7 @@
       0.0
      ],
      "area_id": 0,
-     "display_info": 27451,
+     "display_info": 22968,
      "outfit_info": 0,
      "faction1": 219,
      "faction2": 219,
@@ -116509,7 +116509,7 @@
     {
      "id": 5615,
      "entity_type": 0,
-     "creature_id": 34655,
+     "creature_id": 11254,
      "quest_checklist_idx": 0,
      "position": [
       3807.0,
@@ -116522,7 +116522,7 @@
       0.0
      ],
      "area_id": 0,
-     "display_info": 27451,
+     "display_info": 22968,
      "outfit_info": 0,
      "faction1": 219,
      "faction2": 219,
@@ -116532,7 +116532,7 @@
     {
      "id": 5616,
      "entity_type": 0,
-     "creature_id": 34655,
+     "creature_id": 11254,
      "quest_checklist_idx": 0,
      "position": [
       3899.0,
@@ -116545,7 +116545,7 @@
       0.0
      ],
      "area_id": 0,
-     "display_info": 27451,
+     "display_info": 22968,
      "outfit_info": 0,
      "faction1": 219,
      "faction2": 219,
@@ -116555,7 +116555,7 @@
     {
      "id": 5617,
      "entity_type": 0,
-     "creature_id": 34655,
+     "creature_id": 11254,
      "quest_checklist_idx": 0,
      "position": [
       3919.0,
@@ -116568,7 +116568,7 @@
       0.0
      ],
      "area_id": 0,
-     "display_info": 27451,
+     "display_info": 22968,
      "outfit_info": 0,
      "faction1": 219,
      "faction2": 219,
@@ -116578,7 +116578,7 @@
     {
      "id": 5618,
      "entity_type": 0,
-     "creature_id": 34655,
+     "creature_id": 11254,
      "quest_checklist_idx": 0,
      "position": [
       4149.0,
@@ -116591,7 +116591,7 @@
       0.0
      ],
      "area_id": 0,
-     "display_info": 27451,
+     "display_info": 22968,
      "outfit_info": 0,
      "faction1": 219,
      "faction2": 219,
@@ -116601,7 +116601,7 @@
     {
      "id": 5619,
      "entity_type": 0,
-     "creature_id": 34655,
+     "creature_id": 11254,
      "quest_checklist_idx": 0,
      "position": [
       4158.0,
@@ -116614,7 +116614,7 @@
       0.0
      ],
      "area_id": 0,
-     "display_info": 27451,
+     "display_info": 22968,
      "outfit_info": 0,
      "faction1": 219,
      "faction2": 219,
@@ -116624,7 +116624,7 @@
     {
      "id": 5620,
      "entity_type": 0,
-     "creature_id": 34655,
+     "creature_id": 11254,
      "quest_checklist_idx": 0,
      "position": [
       4221.0,
@@ -116637,7 +116637,7 @@
       0.0
      ],
      "area_id": 0,
-     "display_info": 27451,
+     "display_info": 22968,
      "outfit_info": 0,
      "faction1": 219,
      "faction2": 219,
@@ -116647,7 +116647,7 @@
     {
      "id": 5621,
      "entity_type": 0,
-     "creature_id": 34655,
+     "creature_id": 11254,
      "quest_checklist_idx": 0,
      "position": [
       4341.0,
@@ -116660,7 +116660,7 @@
       0.0
      ],
      "area_id": 0,
-     "display_info": 27451,
+     "display_info": 22968,
      "outfit_info": 0,
      "faction1": 219,
      "faction2": 219,
@@ -116670,7 +116670,7 @@
     {
      "id": 5622,
      "entity_type": 0,
-     "creature_id": 34655,
+     "creature_id": 11254,
      "quest_checklist_idx": 0,
      "position": [
       4395.0,
@@ -116683,7 +116683,7 @@
       0.0
      ],
      "area_id": 0,
-     "display_info": 27451,
+     "display_info": 22968,
      "outfit_info": 0,
      "faction1": 219,
      "faction2": 219,
@@ -116693,7 +116693,7 @@
     {
      "id": 5623,
      "entity_type": 0,
-     "creature_id": 34655,
+     "creature_id": 11254,
      "quest_checklist_idx": 0,
      "position": [
       4538.0,
@@ -116706,7 +116706,7 @@
       0.0
      ],
      "area_id": 0,
-     "display_info": 27451,
+     "display_info": 22968,
      "outfit_info": 0,
      "faction1": 219,
      "faction2": 219,
@@ -116716,7 +116716,7 @@
     {
      "id": 5624,
      "entity_type": 0,
-     "creature_id": 34655,
+     "creature_id": 11254,
      "quest_checklist_idx": 0,
      "position": [
       4694.0,
@@ -116729,7 +116729,7 @@
       0.0
      ],
      "area_id": 0,
-     "display_info": 27451,
+     "display_info": 22968,
      "outfit_info": 0,
      "faction1": 219,
      "faction2": 219,
