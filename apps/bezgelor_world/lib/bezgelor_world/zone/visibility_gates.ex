@@ -852,9 +852,12 @@ defmodule BezgelorWorld.Zone.VisibilityGates do
           do: {id, gate}
 
     placed =
-      for {unit_id, %{spawn_def: %{prerequisite_id: gate} = spawn_def}} when is_integer(gate) <- creatures,
+      for {unit_id, %{spawn_def: %{prerequisite_id: gate} = spawn_def}} when is_integer(gate) <-
+            creatures,
           into: own,
-          do: {{:unit, unit_id}, {gate, spawn_def[:checklist_of] && valid_idx(spawn_def[:quest_checklist_idx])}}
+          do:
+            {{:unit, unit_id},
+             {gate, spawn_def[:checklist_of] && valid_idx(spawn_def[:quest_checklist_idx])}}
 
     for id <- ids, gate = follower_gate(id), gate != nil, reduce: placed do
       acc -> Map.merge(acc, follow(creatures, ids, id, gate))
@@ -945,10 +948,15 @@ defmodule BezgelorWorld.Zone.VisibilityGates do
 
   def checklist_hidden(_zone_creatures, _gates, _log, _faction), do: MapSet.new()
 
-  defp unit_gate_met?({:not, gate}, idx, log, faction), do: not unit_gate_met?(gate, idx, log, faction)
+  defp unit_gate_met?({:not, gate}, idx, log, faction),
+    do: not unit_gate_met?(gate, idx, log, faction)
 
   defp unit_gate_met?(gate, idx, log, faction),
-    do: Prerequisite.met?(gate, log |> view() |> Map.merge(%{checklist_idx: idx, base_faction: faction}))
+    do:
+      Prerequisite.met?(
+        gate,
+        log |> view() |> Map.merge(%{checklist_idx: idx, base_faction: faction})
+      )
 
   defp gated_units({:unit, unit_id}, _units), do: [unit_id]
   defp gated_units(creature_id, units), do: Map.keys(Map.get(units, creature_id, %{}))

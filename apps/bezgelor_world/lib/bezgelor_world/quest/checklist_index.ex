@@ -155,7 +155,10 @@ defmodule BezgelorWorld.Quest.ChecklistIndex do
       numbered =
         if assigned == %{},
           do: defs,
-          else: indexed |> Enum.map(fn {d, pos} -> maybe_put(d, Map.get(assigned, pos)) end) |> light_parts()
+          else:
+            indexed
+            |> Enum.map(fn {d, pos} -> maybe_put(d, Map.get(assigned, pos)) end)
+            |> light_parts()
 
       with_their_units(numbered)
     end

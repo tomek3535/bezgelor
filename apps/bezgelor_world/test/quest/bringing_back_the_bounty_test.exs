@@ -272,7 +272,8 @@ defmodule BezgelorWorld.Quest.BringingBackTheBountyTest do
     way = fn c, reach -> Enum.any?(ways(), &(flat(&1, c.entity.position) <= reach)) end
 
     # (the mines of 6178 come with a search of its wreckage: `DustrunnerDebrisTest`)
-    for id <- [@vlogg, @boss, @boss_mine, @robot, @mine], do: assert(creatures(zone, id) == [], "#{id}")
+    for id <- [@vlogg, @boss, @boss_mine, @robot, @mine],
+        do: assert(creatures(zone, id) == [], "#{id}")
 
     for id <- [@hostile_vlogg, @doubledealer, @swindler],
         do: refute(Enum.any?(creatures(zone, id), &way.(&1, 60.0)), "#{id}")
