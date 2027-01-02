@@ -16332,6 +16332,21 @@ step's markers adds what is still missing (`jabbithole_quest_places.json`, `tool
   show, those rules say who walks.
   Status: reference (the middle room's places, how many stand on one and who stands, KEL), derived (the outer rooms, the
   heights), guess (which of the two kinds has which corner, who walks in the outer rooms, and the facing, 0).
+- **The attackers of the three Overlord fights on Farside's moon do not stand there** (zone 2382; 2027-01-02). The Jabbithole import let
+  76 units stand for good round the generators of Overlord - Delta, Epsilon and Zeta (9487, 9493 and 9494, both sides): 9, 22 and 45 of
+  them, level 50 and hostile to both sides, five of the boss among them, back five minutes after a kill. `WRONG_ROWS` of
+  `tools/spawn_importer/jabbithole_spawns.py` leaves their seven kinds out (59661, 59663 and 59665 to 59669). Basis: the client's
+  descriptions ("Raid Key - Farside - Overlord Stinger" and so on); all 76 lie within 30 m of a landing pad of their fight (WorldLocation2
+  45450 to 45542) and each is of a kind the recordings show in the waves there; and recordings of the live game, of both sides, that show
+  nobody there just before each fight: Delta [1:11](https://www.youtube.com/watch?v=bjGeUSkrckQ&t=71),
+  [1:00](https://www.youtube.com/watch?v=vPEmu4t_B9c&t=60) and [2:21](https://www.youtube.com/watch?v=ljjoHsRRFjE&t=141), Epsilon
+  [3:58](https://www.youtube.com/watch?v=bjGeUSkrckQ&t=238), [2:39](https://www.youtube.com/watch?v=vPEmu4t_B9c&t=159) and
+  [3:15](https://www.youtube.com/watch?v=ljjoHsRRFjE&t=195), Zeta [5:17](https://www.youtube.com/watch?v=bjGeUSkrckQ&t=317),
+  [4:36](https://www.youtube.com/watch?v=vPEmu4t_B9c&t=276) and [4:16](https://www.youtube.com/watch?v=ljjoHsRRFjE&t=256) (the first two of
+  each by Dominion players, the third by an Exile, all of June and July 2014). No quest, challenge,
+  achievement, path mission, contract or event counts one of them. The fights do not bring their waves yet, and nobody can reach the three quests
+  since the first Genesis Key is out of the game, as it was on the live servers from 2016. Of world 1421's creatures 1,621 walk now,
+  42 fewer (`idle_wander.json`). Status: reference.
 - **No harvest add stands beside a farming node** (Farside, the Northern Wastes, Star-Comm Basin and the Crimson Badlands;
   2026-12-31). The Jabbithole import had put 339 plants there for good, eight kinds ("Budding Stoutroot"), whose Creature2
   descriptions say "Harvesting - Farming - Random Add", "- Global Add" or "- Add" (20 rows do): 147, 47, 38 and 107 by world, up to

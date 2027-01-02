@@ -919,6 +919,15 @@ WRONG_ROWS = [
     (1421, 44497, None, None, "\"M1570 M1572 - Derelict Squirg Boss\": the boss of the same, all eight round the two beacons"),
     (1421, 28903, None, (-11971.5, -11970.5), "the Exiles' beacon of 1570 at the place of the Dominion's (28904, 1572): its own "
      "is at (5644, -11970), and its burrows are 130 m from this one"),
+    (1421, 59661, None, None, "\"Raid Key - Farside - Overlord Accelerator\": an attacker of the moon's three Overlord fights "
+     "(9487, 9493, 9494). The archive saw all seven kinds only round the three generators, where recordings of both sides "
+     "(see docs/design/designed-values.md) show nobody before a fight"),
+    (1421, 59663, None, None, "\"Raid Key - Farside - Overlord Probe\": the same"),
+    (1421, 59665, None, None, "\"Raid Key - Farside - Overlord Protector\": the same"),
+    (1421, 59666, None, None, "\"Raid Key - Farside - Overlord Defender\": the same"),
+    (1421, 59667, None, None, "\"Raid Key - Farside - Overlord Augmentor\": the same"),
+    (1421, 59668, None, None, "\"Raid Key - Farside - Overlord Stinger\": the same"),
+    (1421, 59669, None, None, "\"Raid Key - Farside - Overlord Command Construct\": their boss, the same"),
     (1421, 27986, None, (-6110.0, -6030.0), "Vicious Vlogg on his way to Spigo (6182 and 6472): the archive saw the escort's "
      "unit 28108 under the name of 6180's hostile one, at the stops of the two ways, Spline2 7817 and 8062; "
      "BezgelorWorld.Scripts.BringingBackTheBounty walks him"),
