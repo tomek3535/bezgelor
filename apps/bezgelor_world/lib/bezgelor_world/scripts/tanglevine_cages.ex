@@ -43,7 +43,8 @@ defmodule BezgelorWorld.Scripts.TanglevineCages do
   @step 2.0
 
   @impl true
-  def on_activate(%{guid: player}, %{creature_id: @cage, guid: guid} = cage, kind, ctx) when kind in [:activate, :plain] do
+  def on_activate(%{guid: player}, %{creature_id: @cage, guid: guid} = cage, kind, ctx)
+      when kind in [:activate, :plain] do
     with %{} = caged <- caged(ctx, player, cage),
          do: free({:freed, player, guid}, player, cage, caged)
   end
@@ -51,10 +52,14 @@ defmodule BezgelorWorld.Scripts.TanglevineCages do
   def on_activate(_player, _unit, _kind, _ctx), do: :ok
 
   @impl true
-  def on_timer({:thanks, tag}, lines, _ctx), do: [{:say, {:spawned, tag}, for(id <- lines, do: {:text_id, id})}]
+  def on_timer({:thanks, tag}, lines, _ctx),
+    do: [{:say, {:spawned, tag}, for(id <- lines, do: {:text_id, id})}]
 
   def on_timer({:run, tag}, way, _ctx),
-    do: [{:move_path, {:spawned, tag}, way, @run_speed}, {:timer, {:gone, tag}, round(1_000 * @run_metres / @run_speed)}]
+    do: [
+      {:move_path, {:spawned, tag}, way, @run_speed},
+      {:timer, {:gone, tag}, round(1_000 * @run_metres / @run_speed)}
+    ]
 
   def on_timer({:gone, tag}, _data, _ctx), do: [{:despawn, {:spawned, tag}}]
   def on_timer(_name, _data, _ctx), do: :ok
@@ -63,9 +68,16 @@ defmodule BezgelorWorld.Scripts.TanglevineCages do
 
   # The explorer of the player's side in the cage.
   defp caged(ctx, player, %{position: position}) do
-    theirs = for {quest, explorers} <- @explorers, Context.quest_state(ctx, player, quest) in @open, id <- explorers, do: id
+    theirs =
+      for {quest, explorers} <- @explorers,
+          Context.quest_state(ctx, player, quest) in @open,
+          id <- explorers,
+          do: id
 
-    Enum.find(Context.creatures_in_range(ctx, position, 1.5), &(&1.creature_id in theirs and &1.only_for == nil)) || :ok
+    Enum.find(
+      Context.creatures_in_range(ctx, position, 1.5),
+      &(&1.creature_id in theirs and &1.only_for == nil)
+    ) || :ok
   end
 
   # (the one of the zone's own goes from the player's view by its gate, as the cage is counted)
@@ -83,7 +95,8 @@ defmodule BezgelorWorld.Scripts.TanglevineCages do
          level: caged.level
        }},
       {:set_flags, {:spawned, tag}, %{passive: true, invulnerable: true}},
-      {:timer, {:thanks, tag}, @thanks_ms, if(caged.creature_id == @chua, do: @chua_lines, else: @lines)},
+      {:timer, {:thanks, tag}, @thanks_ms,
+       if(caged.creature_id == @chua, do: @chua_lines, else: @lines)},
       {:timer, {:run, tag}, @run_ms, way_out(caged.position, yaw)}
     ]
   end

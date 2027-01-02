@@ -24,7 +24,8 @@ defmodule BezgelorWorld.Scripts.DustrunnerDebris do
 
   @debris 27_950
   @chances List.duplicate(:flamethrower, 4) ++
-             List.duplicate(:ring, 3) ++ List.duplicate(:mine_and_flamethrowers, 3) ++ [:mine, nil]
+             List.duplicate(:ring, 3) ++
+             List.duplicate(:mine_and_flamethrowers, 3) ++ [:mine, nil]
 
   # The search's end to the trap: 0.5 to 0.8 s in the recordings, with the client's time to draw a new unit in it.
   @spring_ms 500
@@ -52,8 +53,12 @@ defmodule BezgelorWorld.Scripts.DustrunnerDebris do
   def chances, do: @chances
 
   @impl true
-  def on_activate(%{guid: player}, %{creature_id: @debris} = debris, kind, _ctx) when kind in [:activate, :plain],
-    do: [{:timer, {:spring, debris.guid, player}, @spring_ms, {Enum.random(@chances), debris.position}}]
+  def on_activate(%{guid: player}, %{creature_id: @debris} = debris, kind, _ctx)
+      when kind in [:activate, :plain],
+      do: [
+        {:timer, {:spring, debris.guid, player}, @spring_ms,
+         {Enum.random(@chances), debris.position}}
+      ]
 
   def on_activate(_player, _unit, _kind, _ctx), do: :ok
 
@@ -61,7 +66,9 @@ defmodule BezgelorWorld.Scripts.DustrunnerDebris do
   def on_timer({:spring, debris, player}, {trap, position}, ctx),
     do: spring(trap, {debris, player}, position, Context.player(ctx, player))
 
-  def on_timer({:turn, tag, _n}, _data, _ctx), do: [{:turn, {:spawned, tag}, @turn_step, @turn_ms}]
+  def on_timer({:turn, tag, _n}, _data, _ctx),
+    do: [{:turn, {:spawned, tag}, @turn_step, @turn_ms}]
+
   def on_timer({:gone, tag}, _data, _ctx), do: [{:despawn, {:spawned, tag}}]
   def on_timer(_name, _data, _ctx), do: :ok
 
@@ -80,14 +87,21 @@ defmodule BezgelorWorld.Scripts.DustrunnerDebris do
 
   defp spring(:mine_and_flamethrowers, at, position, _player) do
     lay(@small_mine, at, [{position, 0.0}]) ++
-      lay(@turning, at, for(place <- ring(position, @turning_metres), do: {place, yaw(place, position)})) ++
+      lay(
+        @turning,
+        at,
+        for(place <- ring(position, @turning_metres), do: {place, yaw(place, position)})
+      ) ++
       for(n <- 0..(@turn_steps - 1), do: {:timer, {:turn, tag(@turning, at), n}, n * @turn_ms})
   end
 
   defp lay(trap, at, places) do
     tag = tag(trap, at)
 
-    for({place, yaw} <- places, do: {:spawn, trap.unit, place, %{tag: tag, yaw: yaw, ground: true}}) ++
+    for(
+      {place, yaw} <- places,
+      do: {:spawn, trap.unit, place, %{tag: tag, yaw: yaw, ground: true}}
+    ) ++
       [
         {:set_flags, {:spawned, tag}, @inert},
         {:cast, {:spawned, tag}, trap.spell, nil, trap.cast},
@@ -98,7 +112,8 @@ defmodule BezgelorWorld.Scripts.DustrunnerDebris do
   defp tag(trap, {debris, player}), do: {:trap, trap.unit, debris, player}
 
   defp ring({x, y, z}, metres),
-    do: for(angle <- @places, do: {x - metres * :math.sin(angle), y, z - metres * :math.cos(angle)})
+    do:
+      for(angle <- @places, do: {x - metres * :math.sin(angle), y, z - metres * :math.cos(angle)})
 
   # (the client's yaw: atan2(-dx, -dz))
   defp yaw({ax, _, az}, {bx, _, bz}), do: :math.atan2(ax - bx, az - bz)
