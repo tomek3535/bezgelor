@@ -5,19 +5,19 @@ defmodule BezgelorWorld.Scripts.SettlerFirePits do
   did nothing.
 
   The client data has the two halves but nothing joining them: the exhausted pits (Creature2
-  34127 Gray Rock, 27391 Brown Rock; 62 captured, worlds 51, 22, 1061, 426), whose look plays
-  only for a Settler (their animation prerequisite 2968, path Settler), and the lit "Fire Pit -
-  Generic Minfrastructure - Settler - Cooking Fire" (27394), which no capture has, so retail
-  swapped them server-side. The buff is the client's own Settler's Campfire buff, "Back in
-  Action" (Spell4 32766: UnitPropertyModifier property 7 x1.03 for an hour), the one a Settler's
-  campfire gives.
+  34127 Gray Rock, 27391 Brown Rock; 62 captured, worlds 51, 22, 1061, 426, and two on Farside,
+  1421, where the Jabbithole archive saw them), whose look plays only for a Settler (their
+  animation prerequisite 2968, path Settler), and the lit "Fire Pit - Generic Minfrastructure -
+  Settler - Cooking Fire" (27394), which no capture has, so retail swapped them server-side. The
+  buff is the client's own Settler's Campfire buff, "Back in Action" (Spell4 32766:
+  UnitPropertyModifier property 7 x1.03 for an hour), the one a Settler's campfire gives.
 
   Designed (docs/design/designed-values.md, Paths, "Settler fire pits"; a guess at the retail
   rules): only a Settler lights a pit; the lit pit replaces it for `burn_ms/0` (10 minutes) and
   then the exhausted pit comes back; while it burns, every player within `reach/0` (10 m) gets
   "Back in Action" when it is lit and every `pulse_ms/0` (30 s) after. Logs `[FirePit]`.
   """
-  use BezgelorWorld.Script, map: [51, 22, 1061, 426]
+  use BezgelorWorld.Script, map: [51, 22, 1061, 426, 1421]
 
   require Logger
 

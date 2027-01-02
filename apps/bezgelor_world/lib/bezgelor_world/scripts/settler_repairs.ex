@@ -11,6 +11,10 @@ defmodule BezgelorWorld.Scripts.SettlerRepairs do
   or path mission names one from the other. So retail swapped them server-side, as with the
   Settler fire pits (`BezgelorWorld.Scripts.SettlerFirePits`, which this follows).
 
+  Farside (1421) has no capture. Its broken objects are where the Jabbithole archive saw them, and
+  the archive bears the banners' pairs out: in all worlds together it has the Exile Banner in 104
+  places and the Dominion's in 79, and each of them is a place of a Broken Banner too.
+
   **Guess** (docs/design/designed-values.md, Paths, "Settler repairs"; the owner's call on the
   issue, option A, 2026-12-14): the pairs come from the Creature2 descriptions alone ("Broken
   Banner Exile" and "Exile Banner", "Broken Science Bot" and "Repaired Science Bot", "Unbuilt
@@ -20,7 +24,7 @@ defmodule BezgelorWorld.Scripts.SettlerRepairs do
   its Creature2 CreationTypeEnum as the captures show it (20 is captured as SimpleCollidable 32,
   as the Exile Banner and the Protostar Generator are; any other as Simple 10). Logs `[Repair]`.
   """
-  use BezgelorWorld.Script, map: [22, 51, 426, 870, 990, 1061, 1387]
+  use BezgelorWorld.Script, map: [22, 51, 426, 870, 990, 1061, 1387, 1421]
 
   require Logger
 

@@ -3,6 +3,8 @@
     python3 -I -m unittest discover -s tools/spawn_importer
 """
 
+import json
+import math
 import os
 import sys
 import collections
@@ -325,6 +327,63 @@ class SharedPlaces(unittest.TestCase):
             have = sorted((s["creature_id"], s["position"][0], s["position"][2])
                           for s in zones[world] if s["creature_id"] in units)
             self.assertEqual(have, sorted(spot[:3] for spot in stay), (world, units))
+
+
+class OnePerson(unittest.TestCase):
+    """Several people of one place, of whom the live servers had one there (step 14)."""
+
+    TABLES = {"creatures": {5: {"CreationTypeEnum": 0, "factionId": 170}, 6: {"CreationTypeEnum": 0, "factionId": 171},
+                            7: {"CreationTypeEnum": 0, "factionId": 171}},
+              "displays": lambda c: [{"displayInfoId": c * 100, "weight": 1}]}
+
+    def zone(self, *spawns, world=9):
+        return {"world_id": world, "object_spawns": [], "creature_spawns": [
+            {"id": i + 1, "creature_id": c, "position": [x, 1.0, 0.0], "rotation": [0.0, 0.0, 0.0],
+             "display_info": c * 100, "faction1": 170, "faction2": 170} for i, (c, x) in enumerate(spawns)]}
+
+    def rows(self, zone):
+        return [(s["id"], s["creature_id"], s["position"][0], s["display_info"], s["faction1"]) for s in zone["creature_spawns"]]
+
+    def run_twice(self, zone, *people):
+        table = {(9, (5, 6, 7)): list(people)}
+        done = js.one_person(zone, self.TABLES, table)
+        self.assertEqual(js.one_person(zone, self.TABLES, table), [], "a second run changes nothing")
+        return done
+
+    def test_the_one_named_stays_and_the_others_of_the_place_go(self):
+        # 8 is none of the people, and the place 1 m beside is another one.
+        zone = self.zone((5, 0.0), (6, 0.0), (7, 0.0), (8, 0.0), (5, 1.0))
+        self.assertEqual(self.run_twice(zone, (6, 0.0, 0.0)), [((5, 6, 7), 2, 0, 0)])
+        self.assertEqual([r[:3] for r in self.rows(zone)], [(2, 6, 0.0), (4, 8, 0.0), (5, 5, 1.0)])
+
+    def test_where_the_one_named_is_not_among_them_the_first_becomes_it(self):
+        zone = self.zone((5, 0.0), (7, 0.0))
+        self.assertEqual(self.run_twice(zone, (6, 0.0, 0.0)), [((5, 6, 7), 1, 1, 0)])
+        self.assertEqual(self.rows(zone), [(1, 6, 0.0, 600, 171)])
+
+    def test_where_nobody_stands_a_person_is_added_on_the_height_given(self):
+        zone = self.zone((5, 2.0))
+        self.assertEqual(self.run_twice(zone, (6, 0.0, 0.0, -7.5, 1.25)), [((5, 6, 7), 0, 0, 1)])
+        new = zone["creature_spawns"][1]
+        self.assertEqual((new["id"], new["creature_id"], new["position"], new["rotation"], new["faction1"]),
+                         (2, 6, [0.0, -7.5, 0.0], [1.25, 0.0, 0.0], 171))
+
+    def test_a_place_without_anybody_and_without_a_height_is_an_error(self):
+        with self.assertRaises(ValueError):
+            js.one_person(self.zone((5, 2.0)), self.TABLES, {(9, (5, 6, 7)): [(6, 0.0, 0.0)]})
+
+    def test_another_world_is_left_alone(self):
+        self.assertEqual(js.one_person(self.zone((5, 0.0), (6, 0.0), world=8), self.TABLES, {(9, (5, 6, 7)): [(6, 0.0, 0.0)]}), [])
+
+    def test_the_places_of_the_file_hold_one_person_each(self):
+        # As SHARED_PLACES: the committed file is what the table says.
+        zones = {z["world_id"]: z["creature_spawns"] for z in json.loads(js.OUT.read_text())["zone_spawns"]}
+        for (world, units), people in js.ONE_PERSON.items():
+            self.assertEqual(len({row[1:3] for row in people}), len(people), "a place is named once")
+            for unit, x, z, *_ in people:
+                here = [s["creature_id"] for s in zones[world] if s["creature_id"] in units
+                        and math.hypot(s["position"][0] - x, s["position"][2] - z) < js.SAME_METRE]
+                self.assertEqual(here, [unit], (x, z))
 
 
 class Share(unittest.TestCase):

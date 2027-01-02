@@ -16395,6 +16395,30 @@ step's markers adds what is still missing (`jabbithole_quest_places.json`, `tool
   and "Destructive Potential" (7854, 7855) 81 of 111 animals are left. Of world 1421's creatures
   1,663 walk now, 1,689 before (`idle_wander.json`). A dot has no name, so which kind stood at a place is the archive's word. Status: reference (that nobody, or seldom anybody, stood
   there), designed (15 m, 20 %, 100 frames).
+- **One person on a place in the Bio-Domes of Farside** (2027-01-02). The people of the domes ("Bio-Dome Engineer", "Biologist",
+  "Researcher", "Archaeologist", "Scientist") stood in each other: 107 of them on 37 places, up to five on one. Now one stands on each, ten
+  places beside those that had nobody have a person again, and twelve who stood in the other side's domes are of the right side (step 14 of
+  `tools/spawn_importer/jabbithole_spawns.py`, `ONE_PERSON`: 70 fewer units and ten new ones). Basis: the archive's sightings, where up to
+  five names share one square metre, and [a recording](https://www.youtube.com/watch?v=ykaQE59X1Jg&t=42) (2014, 0:42 to 0:45) of three
+  people who talk in the Exiles' main dome, where the archive has three places within 2.2 m of each other, with four and five names each. So
+  the live servers put one of a side's people on a place, not always the same one; here it is always the same one. The speaker of the three, at (2931, -1056), is a Mordesh (54041): nobody else has the line (gossip set 1457). Elsewhere
+  which of a place's names stays is a guess: one that no neighbour within 4 m has, and of those the one that half of the domes has least of. At
+  the ring in the Dominion's north-western dome it is the people made for that scene ("Fight Club Vignette"). Status: reference (that three
+  people stand there, and the speaker's kind), derived (one on a place, the places, the sides, the heights), guess (who stands where else, and the facing, 0).
+- **What a claim, a repair or a use leaves does not stand on Farside before it** (2027-01-02). The archive saw it after somebody had brought
+  it, and the import placed it for good (`WRONG_ROWS` of the same tool). All of it goes:
+  - the Settler Resource Drill (51873, 8) and the Dominion Flag (19962, 7) of the Explorers' "STAKING CLAIM: Farside" (1569, 1602): two
+    recordings of such a claim elsewhere show the place empty until it is staked and the flag come as it counts:
+    [Deradune](https://www.youtube.com/watch?v=LNet5rVyQR8&t=100) (2014, 1:40 to 1:45) and
+    [Whitevale](https://www.youtube.com/watch?v=4e4-3-T2vL4&t=108) (2014, 1:48 to 1:54);
+  - six kinds of nexus (58799, 58802 to 58806, "Raw Scan - Greater Primal ... Nexus", 16) and five of the 34 Weapons Lockboxes (52716), all on a
+    node of the same two missions: derived, no recording of one on Farside was found. A Scientist loses nothing, no scan names the nexuses;
+  - the Exile Banner (26305, 18), the Dominion Banner (26287, 12), the burning Fire Pit (27394, 2) and the Mining Explosives (58754, 2), each in its
+    broken or unused form, which stays. In the archive of all worlds every place of the first two (104 and 79) is one of a Broken Banner too,
+    71 of the 75 Fire Pits are on an Exhausted Firepit, and all 11 Mining Explosives on a Strip Mining Gear (58748).
+  The 18 Broken Banners under an Exile Banner are the Exiles' (26306) now; the other 27 stay the Dominion's (26293), 12 by their banner,
+  15 for want of a sign. A Settler's use repairs and lights them on Farside as elsewhere ("Settler repairs" and "Settler fire pits" below).
+  Status: reference (the drill's and the flag's places), derived (the rest).
 - **The Risen and the Released of the Ghostpyre Plains** (Northern Wastes, "Moodie Mash", 7083 Dominion and 7084 Exile;
   2026-12-29). The quest counts the Risen Granok (33978) and the Risen Aurin (33988). The Aurin stood nowhere, for the
   reason the Shards of Aggregor did not: the client's name is "Risen Aurin{p:Risen Aurin}". They have 14 places now (step
@@ -18884,8 +18908,8 @@ See `docs/research/2026-10-14-soldier-beacons-swat.md`.
   `zone/instance.ex` `cast_objective_ability`. Status: derived / guess.
 - **Settler fire pits: a Settler lights an exhausted pit** (2026-11-29, production report 8, bez-0v7c). The
   exhausted pits ("Generic Minfrastructure - Settler", Creature2 34127 Gray Rock and 27391 Brown Rock; 62 captured
-  in worlds 51, 22, 1061 and 426) cast only Activate (Spell4 1817, "Setting Fire"), and the lit "Fire Pit - Cooking
-  Fire" (27394) has no captured spawn, so retail swapped them server-side; the rest of Settler minfrastructure is not
+  in worlds 51, 22, 1061 and 426; two more on Farside, from the Jabbithole archive, since 2027-01-02) cast only Activate (Spell4 1817,
+  "Setting Fire"), and the lit "Fire Pit - Cooking Fire" (27394) has no captured spawn, so retail swapped them server-side; the rest of Settler minfrastructure is not
   built. Designed (a guess at the retail rules): only a Settler (active path 1) lights a pit; the lit fire replaces it
   for 10 minutes, then the exhausted pit comes back; while it burns every living player within 10 m gets the client's
   own Settler's Campfire buff "Back in Action" (Spell4 32766, UnitPropertyModifier property 7 x1.03 for an hour)
@@ -18897,11 +18921,12 @@ See `docs/research/2026-10-14-soldier-beacons-swat.md`.
   no client table, spell effect or path mission names what each becomes. A Settler's use swaps the object for its
   repaired form for 10 minutes, then the broken object comes back, as with the fire pits. The 42 pairs come from the
   Creature2 descriptions alone ("Broken Science Bot" and "Repaired Science Bot"); an object with no single named
-  counterpart (some fences, the Draken shrine, the dining sets, the sofa) is left out. The spawned form's entity type
+  counterpart (some fences, the Draken shrine, the dining sets, the sofa) is left out. Farside (1421) since 2027-01-02, where the
+  archive bears the banners' pairs out. The spawned form's entity type
   follows its CreationTypeEnum as the captures show it (20 as SimpleCollidable 32, else Simple 10). The Eldan Fuel
   Rod (51324) and the Minebots (37515 and others) are not broken objects (a quest door and a scan target) and are not
-  covered. Where: `Scripts.SettlerRepairs` (`pairs/0`, `repaired_ms/0`); logs `[Repair]`. Status: guess (the
-  pairs), designed (the duration and the Settler-only rule).
+  covered. Where: `Scripts.SettlerRepairs` (`pairs/0`, `repaired_ms/0`); logs `[Repair]`. Status: derived (the banners'
+  pairs), guess (the other pairs), designed (the duration and the Settler-only rule).
 - **The Eldan Information Construct of Exo-Lab 71** (2026-12-04). The construct of the Everstar Grove's Exo-Lab 71
   (Creature2 25040, world 990) is named by no mission of the zone, so a scanbot never scanned it. A walkthrough video
   of the zone's Scientist missions shows the scan: the Caretaker reads the lab's progress report in the chat and

@@ -157,7 +157,16 @@ units per captured spawn there):
       which kind stood at a place is the archive's word. The attackers of the forest's Soldier holdout (`HOLDOUT_2223`)
       stood round its beacon for good; the holdout brings them itself.
 
-Rotation is 0 (the archive has none), the area id 0, the respawn 5 minutes
+  14. The people of Farside's Bio-Domes ("Bio-Dome Engineer", "Biologist", "Researcher", "Archaeologist", "Scientist"): the archive has
+      up to five of these names in one and the same whole metre, and 107 of ours stood on 37 such places, up to five in each other.
+      `ONE_PERSON` names the one who stays on each, and `one_person` leaves out the others. A recording of the live game shows that a
+      metre is one person: three people talk where the archive has three places within 2.2 m of each other, with up to five names each
+      (see the table). So the live servers put one of a side's people on a place, now this one and now that one. Ten places
+      beside those had nobody, since step 2 takes one place in 25 m; they have a person again. Twelve people of the other side stood
+      alone on a place: step 3 takes one row for a name of both sides. Which of a place's names stays is a guess: one the
+      archive has there and no neighbour within 4 m has, and of those the one the half has least of.
+
+Rotation is 0 (the archive has none; step 14 has three from a recording), the area id 0, the respawn 5 minutes
 (the captures' default). The display is the Creature2 display group's entry,
 chosen by its weight from the spawn's position (two runs give the same file).
 
@@ -167,7 +176,7 @@ Usage (from the repository root):
     python3 -I tools/spawn_importer/jabbithole_spawns.py EXTRACT.json.gz --world 2979 --zone-name "Star-Comm Basin"
 
 Step 5 reads the client tables (`BezgelorData.DataDir`: BEZGELOR_DATA_DIR, else the default place). It can be run
-with steps 6 to 8 and 10 to 13 on the file as it is, without the extract, and changes nothing the second time:
+with steps 6 to 8 and 10 to 14 on the file as it is, without the extract, and changes nothing the second time:
 
     python3 -I tools/spawn_importer/jabbithole_spawns.py --share-only
 
@@ -1049,6 +1058,26 @@ WRONG_ROWS = [
     (1421, 50149, None, (-6418.0, -6416.0), "the hologram of the Dominion's arkship, beside Commander Durek (27780)"),
     (1421, 50149, None, (-6513.0, -6511.0), "the same, beside Commander Durek (27787)"),
     (1421, 50149, None, (-5505.0, -5503.0), "the same, beside Commander Durek (27404)"),
+    # What a player's use brings, which the archive saw after it, on or beside what was used.
+    (1421, 51873, None, None, "\"Explorer Claim Territory - Activate Creature\", the drill of \"STAKING CLAIM: Farside\" (1569 and 1602): two "
+                              "recordings of such a claim (Deradune, https://www.youtube.com/watch?v=LNet5rVyQR8&t=100; Whitevale, "
+                              "https://www.youtube.com/watch?v=4e4-3-T2vL4&t=108; both 2014) show the place empty until the Explorer stakes it"),
+    (1421, 19962, None, None, "\"Dominion Flag - Global - Explorer - Claim Territory\": the flag of a staked claim, the same"),
+    *((1421, unit, None, None, "a \"Raw Scan - Greater Primal\" nexus: no other world's capture has one, and all 16 of the six units "
+                               "stand on a node of the same two missions") for unit in (58799, 58802, 58803, 58804, 58805, 58806)),
+    *((1421, 52716, None, (z - 0.5, z + 0.5), "a Weapons Lockbox on a node of the same two missions; the other 29 stay")
+      for z in (-7114.0, -6520.0, -5598.0, -1686.0, -1598.0)),
+    *((1421, 26293, 26306, (z - 0.5, z + 0.5), "the Exiles' Broken Banner: the archive has the Exile Banner (26305) a Settler makes of it on "
+                                               "the same spot, and both sides' broken ones have one name")
+      for z in (-12032.0, -6973.0, -6500.0, -6304.0, -5626.0, -5485.0, -5371.0, -1524.0, -1332.0, -1253.0, -1243.0, -1223.0,
+                -1213.0, -1206.0, -1165.0, -1074.0, -1013.0)),
+    (1421, 26305, None, None, "the Exile Banner, which a Settler's repair of a Broken Banner leaves for a while "
+                              "(BezgelorWorld.Scripts.SettlerRepairs): all 18 stood in one"),
+    (1421, 26287, None, None, "the Dominion Banner, the same: all 12"),
+    (1421, 27394, None, None, "a burning Fire Pit, which a Settler makes of a cold one (27391; BezgelorWorld.Scripts.SettlerFirePits): "
+                              "both stood in one"),
+    (1421, 58754, None, None, "\"Mining Explosives\", in both of Farside's Strip Mining Gears (58748): what a Settler's use of one "
+                              "brings"),
 ]
 
 
@@ -1085,6 +1114,14 @@ def clear_places(zone, places=EMPTY_PLACES):
     return before - len(zone["creature_spawns"])
 
 
+def become(s, unit, tables):
+    """The spawn `s` (changed in place) is one of `unit` from now on."""
+    s["creature_id"] = unit
+    s["display_info"] = display({"display_infos": tables["displays"](unit)}, s["position"])
+    if "faction1" in s:
+        s["faction1"] = s["faction2"] = tables["creatures"][unit].get("factionId") or 0
+
+
 def right_rows(zone, tables, wrong=WRONG_ROWS):
     """Step 7 on `zone` (changed in place). Returns [(wrong unit, right unit or None, how many)]."""
     done = []
@@ -1110,11 +1147,7 @@ def right_rows(zone, tables, wrong=WRONG_ROWS):
                 listed[:] = [s for s in listed if s not in hit]
                 continue
             for s in hit:
-                unit = s["creature_id"] if isinstance(new, list) else new
-                s["creature_id"] = unit
-                s["display_info"] = display({"display_infos": tables["displays"](unit)}, s["position"])
-                if "faction1" in s:
-                    s["faction1"] = s["faction2"] = tables["creatures"][unit].get("factionId") or 0
+                become(s, s["creature_id"] if isinstance(new, list) else new, tables)
         if count:
             done.append((old, new, count))
     return done
@@ -1416,6 +1449,69 @@ def leave_out_unseen(zone, unseen=UNSEEN):
     return collections.Counter(s["creature_id"] for s in gone)
 
 
+# Step 14: the people of the Bio-Domes, one on a place, by (world, their Creature2 ids): (Creature2, x, z), with y where nobody stood (the
+# client's floor there) and the way they face (radians, as the captures have it) where a recording shows it.
+DOME_PEOPLE = (40207, 40211, 54038, 54041, 54042, 54043, 54044,                 # the Exiles'
+               40212, 40216, 53963, 53964, 54120, 54121, 54124)                 # the Dominion's
+ONE_PERSON = {
+    (1421, DOME_PEOPLE): [
+        # The recording (https://www.youtube.com/watch?v=ykaQE59X1Jg&t=42, 2014, an Exile, 0:42 to 0:45): three people talk. The speaker, on
+        # the first place, is a Mordesh: nobody else has the line (gossip set 1457).
+        (54041, 2931.0, -1056.0),
+        # The Exiles' domes, in the south
+        (40207, 1774.0, -1016.0), (40211, 1826.0, -1051.0), (54043, 1859.0, -1159.0), (54043, 1910.0, -1174.0),
+        (40207, 1912.0, -1173.0, -728.02), (54043, 1955.0, -1190.0), (40207, 2003.0, -1218.0), (54043, 2034.0, -1222.0),
+        (54038, 2495.0, -1102.0), (54038, 2500.0, -1156.0), (54038, 2520.0, -1181.0), (40211, 2546.0, -1115.0),
+        (54044, 2547.0, -1112.0, -726.84), (54038, 2548.0, -1202.0), (54038, 2549.0, -1168.0), (54043, 2551.0, -1168.0),
+        (40207, 2554.0, -1168.0, -726.75), (54043, 2870.0, -1051.0), (54043, 2884.0, -1047.0),
+        (54043, 2932.0, -1057.0, -714.93), (54044, 2933.0, -1055.0, -714.93), (40207, 2935.0, -1108.0),
+        (40211, 2954.0, -1069.0), (54043, 2986.0, -993.0), (40211, 3024.0, -1009.0), (54044, 3043.0, -1052.0),
+        (40211, 3098.0, -1079.0), (40211, 3416.0, -1184.0), (54038, 3422.0, -1137.0), (54043, 3424.0, -1135.0),
+        (54038, 3455.0, -1161.0),
+        # The Dominion's, in the north. 54120, 54121 and 54124 are those of the ring there ("Fight Club Vignette").
+        (40216, 1995.0, -1855.0), (53964, 1995.0, -1852.0, -720.02), (54121, 2480.0, -1889.0), (54124, 2494.0, -1914.0),
+        (54120, 2495.0, -1911.0), (54120, 2501.0, -1880.0), (40216, 2532.0, -1945.0), (40212, 2554.0, -1901.0),
+        (53964, 2564.0, -1926.0), (40216, 2895.0, -2057.0), (40212, 2934.0, -2036.0), (53964, 2935.0, -2034.0, -714.93),
+        (40216, 2937.0, -2036.0, -714.93), (53964, 2962.0, -2064.0), (40216, 2975.0, -2007.0), (40212, 2990.0, -1956.0),
+        (40212, 3012.0, -2021.0), (40212, 3017.0, -2055.0), (40212, 3021.0, -1968.0), (40216, 3024.0, -1968.0, -713.05),
+        (40216, 3038.0, -2016.0), (40212, 3043.0, -2097.0), (53964, 3043.0, -2063.0), (40212, 3045.0, -2063.0, -715.08),
+        (40216, 3411.0, -1921.0), (40216, 3429.0, -1962.0), (53964, 3431.0, -1964.0)],
+}
+SAME_METRE = 0.5
+
+
+def one_person(zone, tables, table=ONE_PERSON):
+    """Step 14 on `zone` (changed in place): on each place of ONE_PERSON one of its units stands, the one named there. Returns
+    [(units, how many went, how many became another, how many are new)]."""
+    done = []
+    for (world, units), people in sorted(table.items()):
+        if world != zone["world_id"]:
+            continue
+        listed, gone, other, new = zone["creature_spawns"], set(), 0, 0
+        for unit, x, z, y, yaw in ((*row, None, None)[:5] for row in people):
+            here = [s for s in listed if s["creature_id"] in units
+                    and math.hypot(s["position"][0] - x, s["position"][2] - z) < SAME_METRE]
+            here.sort(key=lambda s: s["creature_id"] != unit)
+            if not here:
+                if y is None:
+                    raise ValueError("world %d: nobody stands at (%s, %s)" % (world, x, z))
+                candidate = {"id": unit, "creationTypeEnum": tables["creatures"][unit].get("CreationTypeEnum") or 0,
+                             "factionId": tables["creatures"][unit].get("factionId"), "display_infos": tables["displays"](unit)}
+                here = [creature_spawn(max((s["id"] for s in listed), default=0) + 1, candidate, [x, y, z])]
+                listed += here
+                new += 1
+            elif here[0]["creature_id"] != unit:
+                become(here[0], unit, tables)
+                other += 1
+            if yaw is not None:
+                here[0]["rotation"] = [yaw, 0.0, 0.0]
+            gone.update(id(s) for s in here[1:])
+        listed[:] = [s for s in listed if id(s) not in gone]
+        if gone or other or new:
+            done.append((units, len(gone), other, new))
+    return done
+
+
 def still_left_out(skipped, plural=PLURAL_NAMES):
     """The left-out list without the archive's rows step 10 has a unit for."""
     found = {(world, jh_id) for (world, _unit), (archive, _spots) in plural.items() for jh_id in archive}
@@ -1507,7 +1603,7 @@ def right_units(world_id, wrong=WRONG_ROWS):
 
 
 def finish(zone, tables):
-    """Steps 5, 7, 8, 6, 10, 11 and 13 on `zone`, with a line for each change."""
+    """Steps 5, 7, 8, 6, 10, 11, 13 and 14 on `zone`, with a line for each change."""
     placed = designed_units(zone["world_id"]) | right_units(zone["world_id"])
     for unit, other, rule, n in share_sightings(zone, tables, placed):
         print("world %d: %d %s: %d sighting(s) of %d (rule %s)"
@@ -1526,13 +1622,15 @@ def finish(zone, tables):
               % (zone["world_id"], list(units), n, moved))
     for unit, n in sorted(leave_out_unseen(zone).items()):
         print("world %d: %d %s: %d spawn(s) the recordings show nobody at" % (zone["world_id"], unit, tables["name"](unit), n))
+    for units, *n in one_person(zone, tables):
+        print("world %d: %s, one on a place: %d spawn(s) left out, %d another of them, %d new" % (zone["world_id"], list(units), *n))
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("extract", nargs="?", help="the archive extract (gzip JSON)")
     ap.add_argument("--share-only", action="store_true",
-                    help="only step 12 and steps 5 to 8, 10, 11 and 13, on every world of the file as it is")
+                    help="only step 12 and steps 5 to 8, 10, 11, 13 and 14, on every world of the file as it is")
     ap.add_argument("--resolve", help="the renamed creatures found another way (gzip JSON)")
     ap.add_argument("--out", default=str(OUT))
     ap.add_argument("--world", type=int, default=WORLD_ID, help="the world the extract is of (default 1421, Farside)")
