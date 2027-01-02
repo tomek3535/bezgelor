@@ -44,6 +44,7 @@ defmodule BezgelorWorld.Quest.TanglevineCagesTest do
         load_timeout: 240_000
       )
 
+    calm(zone)
     {:ok, zone: zone}
   end
 
@@ -174,6 +175,18 @@ defmodule BezgelorWorld.Quest.TanglevineCagesTest do
 
   # -- helpers -------------------------------------------------------------------------------------
 
+  # The Skeech of the village leave the player alone: who is hit at a cage does not get it open.
+  defp calm(zone) do
+    :sys.replace_state(pid(zone), fn state ->
+      update_in(state.zone_creatures.creatures, fn creatures ->
+        Map.new(creatures, fn {guid, unit} ->
+          near? = Context.distance(unit.entity.position, @middle) < 300.0
+          {guid, if(near?, do: Map.put(unit, :script_flags, %{passive: true}), else: unit)}
+        end)
+      end)
+    end)
+  end
+
   defp join(c, side, quests) do
     id = 87_000 + 10 * System.unique_integer([:positive])
     MemoryStore.reset(id)
@@ -200,8 +213,7 @@ defmodule BezgelorWorld.Quest.TanglevineCagesTest do
       enter(c.zone, connection(),
         id: id,
         position: @middle,
-        character: [level: 29, faction_id: side.faction, race: side.race],
-        health: 5_000_000
+        character: [level: 29, faction_id: side.faction, race: side.race]
       )
 
     %{id: id, guid: guid}

@@ -21,7 +21,8 @@ defmodule BezgelorWorld.Quest.DustrunnerDebrisTest do
   @turning_flamethrower 28_322
   @traps [@mine, @small_mine, @flamethrower, @turning_flamethrower]
   @kinds [:mine, :ring, :flamethrower, :mine_and_flamethrowers]
-  @health 100_000
+  # Who is in no fight heals half a percent every quarter second: the second a slow machine may take to read a hit.
+  @healed 0.02
   @patience 30_000
 
   setup do
@@ -38,7 +39,7 @@ defmodule BezgelorWorld.Quest.DustrunnerDebrisTest do
         load_timeout: 240_000
       )
 
-    MemoryStore.save_quest(id, %{id: 6178, state: 1, flags: 2, objectives: [0, 0], reset: nil})
+    MemoryStore.save_quest(id, %{id: 6178, state: 1, flags: 2, objectives: [1, 0, 0], reset: nil})
     debris = zone |> units([@debris]) |> Enum.min_by(& &1.entity.guid)
     {x, y, z} = debris.entity.position
 
@@ -46,8 +47,7 @@ defmodule BezgelorWorld.Quest.DustrunnerDebrisTest do
       enter(zone, connection(),
         id: id,
         position: {x + 2.0, y, z},
-        character: [level: 32, faction_id: 167, race: 1],
-        health: @health
+        character: [level: 32, faction_id: 167, race: 1]
       )
 
     {:ok, zone: zone, id: id, guid: guid, debris: debris}
@@ -61,11 +61,11 @@ defmodule BezgelorWorld.Quest.DustrunnerDebrisTest do
 
     BezgelorWorld.ClientGate.assert_offered(c.zone, c.guid, c.debris)
     Instance.activate_unit(c.zone, c.guid, c.debris.entity.guid, :cast, 1)
-    assert eventually(fn -> hd(objectives(c.id)) == 1 end, @patience)
+    assert eventually(fn -> Enum.at(objectives(c.id), 1) == 1 end, @patience)
 
     guid = c.debris.entity.guid
     assert eventually(fn -> sprung(c) != [] end, @patience)
-    assert [{^guid, kind, player}] = sprung(c)
+    assert [{^guid, player, kind}] = sprung(c)
     assert kind in [nil | @kinds]
     assert player == c.guid
   end
@@ -87,7 +87,7 @@ defmodule BezgelorWorld.Quest.DustrunnerDebrisTest do
     assert [mine] = await_units(c, [@mine])
     assert apart(mine, c.debris) < 0.5
     # 40 % of the health of who stands within its 12 m.
-    assert_in_delta lost(c), 0.40, 0.01
+    assert about?(lost(c), 0.40)
     assert gone(c)
   end
 
@@ -99,7 +99,7 @@ defmodule BezgelorWorld.Quest.DustrunnerDebrisTest do
     ring = await_units(c, [@small_mine], 5)
     for mine <- ring, do: assert_in_delta(flat(mine, c.debris), 12.0, 0.1)
     assert evenly?(ring, c.debris)
-    assert_in_delta lost(c), 0.75, 0.01
+    assert about?(lost(c), 0.75)
     assert gone(c)
   end
 
@@ -107,7 +107,7 @@ defmodule BezgelorWorld.Quest.DustrunnerDebrisTest do
     spring(c, :ring)
     await_units(c, [@small_mine], 5)
     assert gone(c)
-    assert health(c) == @health
+    assert health(c) == 1.0
   end
 
   test "the flamethrower burns at once, at who searched", c do
@@ -116,8 +116,7 @@ defmodule BezgelorWorld.Quest.DustrunnerDebrisTest do
     assert apart(flamethrower, c.debris) < 0.5
     assert facing?(flamethrower, player_position(c))
     # A tenth a pulse, twice a second, for five seconds.
-    assert eventually(fn -> health(c) < @health end, 1_500)
-    assert_in_delta 1 - health(c) / @health, 0.10, 0.011
+    assert about?(lost(c, 1_500), 0.10)
     assert gone(c)
     assert units(c.zone, [@debris]) != []
   end
@@ -132,36 +131,55 @@ defmodule BezgelorWorld.Quest.DustrunnerDebrisTest do
     # Each looks at the middle first.
     for f <- ring, do: assert(facing?(f, c.debris.entity.position, :spawned))
 
-    guids = MapSet.new(ring, & &1.entity.guid)
-
-    turned =
-      for {_, {:turn, {:spawned, _} = who, radians, ms}} <- actions(c.zone),
-          do: {who, radians, ms}
-
-    # Two turns to the left in the five seconds they burn: a fifth of a turn between two pulses.
-    assert [{_, radians, 5_000}] = turned
-    assert_in_delta radians, 4 * :math.pi(), 0.001
-    assert MapSet.size(guids) == 5
-
     # The mine's blast takes 75 % of who stands in the middle, where no flame reaches.
-    assert_in_delta lost(c), 0.75, 0.01
+    assert about?(lost(c), 0.75)
     assert gone(c)
+  end
+
+  test "the five flamethrowers' hit areas turn with them", c do
+    # Four metres from the one nearest to the player, on its left: its flames reach there after the first fifth of a turn
+    # only. (The mine's blast does not.)
+    {x, y, z} = c.debris.entity.position
+    {fx, fz} = {x, z - 10.0}
+    yaw = :math.atan2(fx - x, fz - z) + 79 * :math.pi() / 180
+
+    Instance.player_moved(
+      c.zone,
+      c.guid,
+      {fx - 4 * :math.sin(yaw), y, fz - 4 * :math.cos(yaw)},
+      nil
+    )
+
+    spring(c, :mine_and_flamethrowers)
+    ring = await_units(c, [@turning_flamethrower], 5)
+    near = Enum.min_by(ring, &Context.distance(&1.entity.position, player_position(c)))
+    refute facing?(near, player_position(c), :spawned)
+    # 40 % a pulse.
+    assert about?(lost(c), 0.40)
+    assert gone(c)
+
+    # Two turns to the left in the five seconds they burn.
+    turns = for {_, {:turn, {:spawned, _}, radians, ms}} <- actions(c.zone), do: {radians, ms}
+    assert_in_delta turns |> Enum.map(&elem(&1, 0)) |> Enum.sum(), 4 * :math.pi(), 0.001
+    assert turns |> Enum.map(&elem(&1, 1)) |> Enum.sum() == 5_000
   end
 
   # -- helpers -------------------------------------------------------------------------------------
 
   # The trap of that kind sprung at the debris, as its search does.
   defp spring(c, kind) do
+    at = c.debris.entity
+
     trigger(c.zone, "DustrunnerDebris", :on_timer, [
-      {:spring, c.debris.entity.guid},
-      {kind, c.guid}
+      {:spring, at.guid, c.guid},
+      {kind, at.position}
     ])
   end
 
-  # What the script was going to spring: `{debris, kind, player}`.
+  # What the script was going to spring: `{debris, player, kind}`.
   defp sprung(c) do
-    for {_, {:timer, {:spring, debris}, _ms, {kind, player}}} <- actions(c.zone),
-        do: {debris, kind, player}
+    for {_, {:timer, {:spring, debris, player}, _ms, {kind, _at}}} <- actions(c.zone),
+        do: {debris, player, kind}
   end
 
   defp await_units(c, ids, n \\ 1) do
@@ -172,10 +190,13 @@ defmodule BezgelorWorld.Quest.DustrunnerDebrisTest do
   defp gone(c), do: eventually(fn -> units(c.zone, @traps) == [] end, 10_000)
 
   # The share of the health a player loses at the first blast.
-  defp lost(c) do
-    assert eventually(fn -> health(c) < @health end, 6_000)
-    1 - health(c) / @health
+  defp lost(c, within \\ 6_000) do
+    assert eventually(fn -> health(c) < 1.0 end, within)
+    1 - health(c)
   end
+
+  # A hit varies by some percent.
+  defp about?(lost, share), do: lost > share * 0.9 - @healed and lost < share * 1.1
 
   defp evenly?(units, %{entity: %{position: {x, _, z}}}) do
     angles =
@@ -192,9 +213,8 @@ defmodule BezgelorWorld.Quest.DustrunnerDebrisTest do
   defp facing?(unit, {tx, _, tz}, which) do
     {x, _, z} = unit.entity.position
 
-    yaw =
-      if which == :spawned, do: hd(unit.spawn_def.rotation), else: elem(unit.entity.rotation, 0)
-
+    view = Context.creature_view(unit)
+    {yaw, _, _} = if which == :spawned, do: view.spawn_rotation, else: view.rotation
     want = :math.atan2(x - tx, z - tz)
     :math.cos(yaw - want) > 0.99
   end
@@ -210,7 +230,9 @@ defmodule BezgelorWorld.Quest.DustrunnerDebrisTest do
 
   defp player(c), do: state(c.zone).entities[c.guid]
   defp player_position(c), do: player(c).position
-  defp health(c), do: player(c).health
+
+  # Of the player's whole.
+  defp health(c), do: player(c).health / player(c).max_health
   defp objectives(id), do: Enum.find(MemoryStore.load(id), &(&1.id == 6178)).objectives
 
   defp state({world, instance}),

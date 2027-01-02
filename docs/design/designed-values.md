@@ -5890,7 +5890,7 @@ of Gamma Rays' and Charged Shot's lanes, the joints of Furious Charge and Bum Ru
     - Nobody knows which way they look. So the distance alone keeps one in place, as with those we placed: at a corpse, a captive or something players use (3 m), and one of the
       peoples beside another (2.5 m). Whether two square off can't be told.
     - No gestures were recorded, and a sighting may be of something that only came for a moment. A list read by hand stands (`LATE_STANDS`): holograms, what a spell calls,
-      who works, talks or lies dug in, and the Exile Explorers, very likely the captives of quest 7732; so do the rares seen in several places (`single_units.json`).
+      who works, talks or lies dug in; so do the rares seen in several places (`single_units.json`).
     - Doors count as walls, open or shut (`SHUT`): nobody strolls through an air lock. Low gravity and missing air touch players only.
     Not tried in a client.
   - *The Crimson Badlands, the Northern Wastes and the Star-Comm Basin* (worlds 2997, 1658 and 2979), which nobody captured either: **692 creatures walk** (Crimson Badlands 326, Northern Wastes 203, Star-Comm Basin 163; 622 animals and monsters, 70 people),
@@ -10117,6 +10117,43 @@ first; everything after them is ours and gives way to any recording of the event
     it is the player's alone: for everybody else the prisoners are in their cages.
   Where: `Scripts.FreedomAtSnowshadow`, `PlayerQuests.kept_when_used?/1`. Status: reference (what the recordings and the
   tables show), guess (the designed values).
+- **The explorers of Tanglevine Village** (2027-01-02): whom a player of "Explorer Extraction" (7732, Exile) and "Blown Cover" (7733,
+  Dominion) sees in the twelve Tanglevine Cages (Creature2 38508) of Farside's Bio-Dome 4, and what the opening of one does. Before, 27
+  copies of an explorer of Thayd (19995) and 25 of the Dominion's first one (38497) stood in the village for everybody, whatever the
+  player had done, and an opened cage went from view with nobody in it or out of it.
+  - From a recording of 7733 in two parts, 2018 ([31](https://www.youtube.com/watch?v=5VBcHQuKVWI&t=3492), 58:12 to 58:42;
+    [32](https://www.youtube.com/watch?v=mm8JomJ9FDI&t=27), 0:27 to 1:24): an explorer of the player's side stands in the shut cages and
+    calls. The door flies up as the 3 s cast ends and stays up; the explorer is still inside 1.1 s later and thanks the player 0.7
+    to 1.3 s after the door. All three Chua seen say 368845, the other four one each of 368840, 368841, 368835 and 368831. Once the step is
+    done nobody is in the cages, and after the hand-in an explorer stands on a rock over the village and complains of the Tanglevines.
+  - From the client's tables: a cage is shut with somebody in it under Prerequisite 14877, which is 14957 for the Exiles and 14958 for
+    the Dominion (7720 or 7721 done and the cage not opened), each with the cage's own bit. The lines of the explorers at large (gossip sets
+    743 to 745) ask 15791 and 15794: both of the side's quests to do, or both done. The explorers' gates are these four.
+  - Derived: the places. The archive saw each side's explorers at the cages, and both sides' at twelve places on the cliffs and in the jungle,
+    the same to the metre, with three more that one side alone saw. The way out: the archive has single sightings on the line straight out
+    of five of the doors, 2 to 4 m out, and two 10 and 25 m out, and the ground is clear for 24 m before all twelve.
+  - Designed: which of a side's three explorers stands where, and which way those at large look; the line after 0.7 s, the run after 1.5 s
+    at 8 m/s, as in Freedom at Snowshadow, and the end of it after 20 m; that the six lines are equally likely.
+  - Not placed: a fourth place of both sides (1173, -1440), whose height is not known, and one (1096, -1566) with two floors to
+    choose from.
+  Where: `Scripts.TanglevineCages`, `designed_scenery.json` (`prerequisite_id`, `checklist_of`), `Quest.ChecklistIndex`,
+  `Zone.VisibilityGates.checklist_hidden/4`, `PlayerQuests.kept_when_used?/1`. Status: reference (what the recording and the tables show),
+  derived (the places, the way out), guess (the designed values).
+- **The traps of the Dustrunner Debris** (2027-01-02): what a search of the wreckage (Creature2 27950) of "Into the Void" (6178, Exile;
+  6516, Dominion) on Farside springs. Before, all four kinds stood in it from the start, harmless, and a search did nothing.
+  - From two recordings of 6178 ([2015](https://www.youtube.com/watch?v=0TpuU-roO4M&t=1542), 25:42 to 29:10;
+    [2014](https://www.youtube.com/watch?v=87C_Bv4FK5A&t=216), 3:36 to 5:20), twelve searches from the cast to the end: the wreckage lies alone
+    until it is searched; 0.5 to 0.8 s after the cast a trap is there, in eleven of the twelve. Four times one flamethrower, three
+    times a ring of five mines, three times one mine amid five flamethrowers that turn, once one big mine. The big mine goes off 3 s after
+    its circle shows, the small ones after 2 s, and the flames burn at once, for 5 s; the single flamethrower does not turn, the five turn
+    to the left, once round in about 2.5 s.
+  - From the client's tables: the units (28306, 28309, 28310, 28322) and their spells (32913, 32915, 32914, 32917), which have 40 %, 75 %, 10 % and
+    40 % of the health a hit.
+  - Derived: the places, from the archive's sightings round the wreckage: 28306 and 28310 on it, 28309 on it or 12 m from it, 28322 10 m
+    from it, both rings a fifth of a circle apart with one straight to the north (-z).
+  - Designed: that a search springs each kind as often as those twelve did, and none once in twelve; the half second; that the traps are there
+    for everybody near, as their blasts are; that they can be neither hurt nor targeted, as those of Bringing Back the Bounty.
+  Where: `Scripts.DustrunnerDebris`. Status: reference (kinds, times), derived (places), guess (the designed values).
 - **The Lopps of Breaking Free** (2026-12-31, #4242): what breaking a Bone Trap (Creature2 33127, and 33255, twice its size) in
   the Tanglemore Den, Celestion, does ("Breaking Free", 7002) is read off three recordings of the retail quest, at an eighth to a
   quarter of a second: [June 2014](https://www.youtube.com/watch?v=OQq_W1XLLJA&t=1240) (20:40 to 23:16), [July

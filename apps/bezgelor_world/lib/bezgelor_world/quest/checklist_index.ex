@@ -41,6 +41,10 @@ defmodule BezgelorWorld.Quest.ChecklistIndex do
   only then: a unit without an index of its own (an instance document's, a script's) stays without
   (`event_unit/1`), and one numbered unit leaves the whole objective to the data.
 
+  Who stands in a unit of a checklist has that unit's index: a designed spawn that names the creature (`checklist_of` in
+  `designed_scenery.json`) takes the one of the nearest. The client reads the calls of the explorer in a Tanglevine Cage
+  (38508, 7732 and 7733) and the cage's own look by one and the same bit.
+
   A spawn already numbered for another objective keeps its index; with no bit below 32 free a spawn
   gets 255, "none". A spawn only scan checklists count shares a bit instead (the client offers no
   checklist scan of a unit without one): "Heroes of the Osun" (1745) has more units (262) than bits.
@@ -148,11 +152,35 @@ defmodule BezgelorWorld.Quest.ChecklistIndex do
           end)
         end)
 
-      if assigned == %{},
-        do: defs,
-        else: indexed |> Enum.map(fn {d, pos} -> maybe_put(d, Map.get(assigned, pos)) end) |> light_parts()
+      numbered =
+        if assigned == %{},
+          do: defs,
+          else: indexed |> Enum.map(fn {d, pos} -> maybe_put(d, Map.get(assigned, pos)) end) |> light_parts()
+
+      with_their_units(numbered)
     end
   end
+
+  # A spawn that stands in a unit of a checklist (`checklist_of`) has the index of the nearest such unit.
+  defp with_their_units(defs) do
+    case for(%{checklist_of: id} <- defs, uniq: true, do: id) do
+      [] ->
+        defs
+
+      ids ->
+        units = defs |> Enum.filter(&(&1.creature_id in ids)) |> Enum.group_by(& &1.creature_id)
+
+        Enum.map(defs, fn
+          %{checklist_of: id} = d when is_map_key(units, id) ->
+            maybe_put(d, units[id] |> Enum.min_by(&apart(&1.position, d.position)) |> index_of())
+
+          d ->
+            d
+        end)
+    end
+  end
+
+  defp apart([x, y, z], [a, b, c]), do: (x - a) ** 2 + (y - b) ** 2 + (z - c) ** 2
 
   # The parts between the pieces of the Water Temple's circuit, which no objective counts, are lit with the piece before
   # them (`TempleCircuit.piece_of/1`).

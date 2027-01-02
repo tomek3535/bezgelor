@@ -924,10 +924,20 @@ WRONG_ROWS = [
      "BezgelorWorld.Scripts.BringingBackTheBounty walks him"),
     (1421, 28119, None, None, "\"Darkspur Doubledealer\" at the same stops: the escort's ambushes, which its script brings"),
     (1421, 28120, None, (-6095.0, -5990.0), "\"Darkspur Swindler\" there: the same; those of the caves stay"),
-    (1421, 28309, None, (-6100.0, -5970.0), "\"Multi Explosive Trap\" at the same stops: the escort's; those of 6178 stay"),
+    (1421, 28309, None, None, "\"Multi Explosive Trap\" at the same stops: the escort's; the others are those a searched Dustrunner "
+                              "Debris springs, 12 m round one or on it (see 28306)"),
     (1421, 28483, None, None, "\"Darkspur Destroyerbot\", the escort's boss, which its script brings"),
     (1421, 28493, None, None, "\"Battlebot Trap - Q6182\": the boss's traps, the same"),
     (1421, 28494, None, None, "\"Battlebot Flamethrower\" at the second stop of each way: the escort's, the same"),
+    (1421, 28306, None, None, "\"Mine Explosive Trap\", on a Dustrunner Debris (27950) at all 17 places: two recordings of 6178 (see "
+                              "BezgelorWorld.Scripts.DustrunnerDebris) show the wreckage alone until it is searched, and this is "
+                              "one of the traps the search springs"),
+    (1421, 28310, None, None, "\"Flamethrower Trap\", on or within 1.4 m of a Debris at all 21: the same"),
+    (1421, 28322, None, None, "\"Exploding Flamethrower Trap\", 10 m from a Debris at all 21: the same"),
+    (1421, 19995, None, None, "\"Flavor - Thayd - Explorer 1\": the archive's Exile Explorers of Tanglevine Village, who are those of 7732 "
+                              "(38494 to 38496) and share their name; they are in the cages or at large by the player's quests "
+                              "(designed_scenery.json), and 27 stood there for everybody"),
+    (1421, 38497, None, None, "the Dominion's of 7733, the same: all 25 as one of its three (38497 to 38499)"),
     (2997, 36353, None, None, "\"Q7464 Target - Holdout\": an attacker of the wave defence of 7464, which brings it"),
     (2997, 36360, None, None, "\"Q7464 Target - Holdout\": the same"),
     (2997, 36361, None, None, "\"Q7464 Target - Holdout\": the same"),

@@ -246,8 +246,7 @@ LATE_STANDS = frozenset({
     59718, 68376, 59461, 59112,     # a driver, a herald, and who works at a machine
     34265,                      # bows for as long as it stands (its action set, 1229)
     # On Farside:
-    11704, 39455,               # an effect of their own (creature_visual_effects.json) keeps them at work, or casting
-    19995})                     # the Exile Explorers of Tanglevine Village: very likely the captives of quest 7732
+    11704, 39455})              # an effect of their own (creature_visual_effects.json) keeps them at work, or casting
 FIGURES = {CLOSE: {'home': OURS_HOME, 'units': 0, 'radius': CLOSE_BY}, NAMED: {'home': 0.5, 'units': 0, 'radius': 5.0}, OURS: {'home': OURS_HOME, 'units': 0}, OTHERS: {'home': OURS_HOME, 'units': 0},
            POST: {'home': 0.5, 'units': 0, 'radius': 5.5}, CRITTER: {'home': OURS_HOME, 'units': 0},
            FLYER: {'home': OURS_HOME, 'units': 0, 'radius': 6.0}, RESTLESS: {'home': OURS_HOME, 'units': 0, 'radius': 5.0}}

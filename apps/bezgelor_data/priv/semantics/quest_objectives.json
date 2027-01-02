@@ -1670,6 +1670,13 @@
      "reason": "The Snowshadow Energy Cages of Freedom at Snowshadow (5315) stay in view once hacked, as the recording of the quest shows; the client draws each open by its bit of the step."
     },
     {
+     "where": "apps/bezgelor_world/lib/bezgelor_world/zone/player_quests.ex",
+     "match": "kept_when_used?(38_508)",
+     "ids": [38508],
+     "issue": "#1757",
+     "reason": "The Tanglevine Cages of Explorer Extraction (7732) and Blown Cover (7733) stay in view once opened, as a recording of the quest shows; the client draws each open by its bit of the step."
+    },
+    {
      "where": "apps/bezgelor_world/lib/bezgelor_world/quest/flank_tanks.ex",
      "match": "@call_steps",
      "ids": [14042, 14043, 14573, 14574],

@@ -17262,7 +17262,8 @@ defmodule BezgelorWorld.Zone.Instance do
           VisibilityGates.checklist_hidden(
             state.zone_creatures,
             Map.get(state, :checklist_gates, %{}),
-            log
+            log,
+            faction
           )
         )
         |> MapSet.union(

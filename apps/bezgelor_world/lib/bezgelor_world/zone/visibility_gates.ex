@@ -102,7 +102,9 @@ defmodule BezgelorWorld.Zone.VisibilityGates do
   An entry of `designed_scenery.json` can name the gate of its one unit (`prerequisite_id`, a Prerequisite.tbl row of quest
   conditions), for units of one creature that show at different steps: the three Trained Ravenok (33660) beside Dio, one for
   each Escaped Ravenok returned (12414 to 12416: at least 1, 2 and 3 of "Raving Ravenok", 6597, or the quest achieved or
-  completed). Such an entry's creature has no gate on its own bit.
+  completed). Such an entry's creature has no gate on its own bit. An entry that stands in a unit of a checklist
+  (`checklist_of`) has its gate read with that unit's bit: the explorers in the Tanglevine Cages (38508) of "Explorer
+  Extraction" (7732) and "Blown Cover" (7733), by the two gates the cage itself reads for its look (14877: 14957 or 14958).
 
   A designed unit can have a gate of its own beside others of its creature: the green lights by the three Godwood Nodes of
   "Primal Extraction" (47189, 6995) go node by node as its defence is won (`gone_with` in `designed_scenery.json`:
@@ -827,7 +829,8 @@ defmodule BezgelorWorld.Zone.VisibilityGates do
   gate reads its own bit (`checklist_gate/1`), and `{:unit, unit_id} => {prerequisite_id, index}`
   for a unit that follows the unit it stands on (`follower_gate/1`): every unit of that creature
   within #{@follow_radius} m of a unit its gate's objective counts, whose index it reads. A unit whose own
-  entry names a prerequisite (`prerequisite_id` of a designed spawn) has that one, with no index.
+  entry names a prerequisite (`prerequisite_id` of a designed spawn) has that one, with no index unless it stands in a
+  unit of a checklist (`checklist_of`), whose index it then has (`BezgelorWorld.Quest.ChecklistIndex`).
   """
   @spec checklist_index(map()) :: %{
           (non_neg_integer() | {:unit, non_neg_integer()}) =>
@@ -849,9 +852,9 @@ defmodule BezgelorWorld.Zone.VisibilityGates do
           do: {id, gate}
 
     placed =
-      for {unit_id, %{spawn_def: %{prerequisite_id: gate}}} when is_integer(gate) <- creatures,
+      for {unit_id, %{spawn_def: %{prerequisite_id: gate} = spawn_def}} when is_integer(gate) <- creatures,
           into: own,
-          do: {{:unit, unit_id}, {gate, nil}}
+          do: {{:unit, unit_id}, {gate, spawn_def[:checklist_of] && valid_idx(spawn_def[:quest_checklist_idx])}}
 
     for id <- ids, gate = follower_gate(id), gate != nil, reduce: placed do
       acc -> Map.merge(acc, follow(creatures, ids, id, gate))
@@ -911,10 +914,13 @@ defmodule BezgelorWorld.Zone.VisibilityGates do
   The units of `zone_creatures` a player with quest log `log` does not see by their checklist gate
   (`checklist_index/1`): the gate read with the unit's own index, as ServerEntityCreate sends it
   (its spawn's, 0 when it has none; none from 32 up), or a follower's with its unit's index; one its spawn entry names
-  is read with none.
+  is read with none, or with its unit's (`checklist_index/1`). `faction` is the player's own (BaseFaction, 250): the
+  entry of one side's explorers of Tanglevine Village names it beside the quests.
   """
-  @spec checklist_hidden(map(), map(), struct()) :: MapSet.t()
-  def checklist_hidden(%{creatures: creatures} = zone, gates, %QuestLog{} = log)
+  @spec checklist_hidden(map(), map(), struct(), non_neg_integer() | nil) :: MapSet.t()
+  def checklist_hidden(zone_creatures, gates, log, faction \\ nil)
+
+  def checklist_hidden(%{creatures: creatures} = zone, gates, %QuestLog{} = log, faction)
       when map_size(gates) > 0 do
     units = Creatures.units_by_creature(zone)
 
@@ -926,7 +932,7 @@ defmodule BezgelorWorld.Zone.VisibilityGates do
            {gate, idx} = key <- unit_gate(gates, unit_id, creature) do
         met =
           Map.put_new_lazy(met, key, fn ->
-            unit_gate_met?(gate, idx, log)
+            unit_gate_met?(gate, idx, log, faction)
           end)
 
         {if(met[key], do: hidden, else: MapSet.put(hidden, unit_id)), met}
@@ -937,12 +943,12 @@ defmodule BezgelorWorld.Zone.VisibilityGates do
     |> elem(0)
   end
 
-  def checklist_hidden(_zone_creatures, _gates, _log), do: MapSet.new()
+  def checklist_hidden(_zone_creatures, _gates, _log, _faction), do: MapSet.new()
 
-  defp unit_gate_met?({:not, gate}, idx, log), do: not unit_gate_met?(gate, idx, log)
+  defp unit_gate_met?({:not, gate}, idx, log, faction), do: not unit_gate_met?(gate, idx, log, faction)
 
-  defp unit_gate_met?(gate, idx, log),
-    do: Prerequisite.met?(gate, Map.put(view(log), :checklist_idx, idx))
+  defp unit_gate_met?(gate, idx, log, faction),
+    do: Prerequisite.met?(gate, log |> view() |> Map.merge(%{checklist_idx: idx, base_faction: faction}))
 
   defp gated_units({:unit, unit_id}, _units), do: [unit_id]
   defp gated_units(creature_id, units), do: Map.keys(Map.get(units, creature_id, %{}))
@@ -955,11 +961,11 @@ defmodule BezgelorWorld.Zone.VisibilityGates do
   end
 
   defp checklist_idx(creature) do
-    case Map.get(Map.get(creature, :spawn_def) || %{}, :quest_checklist_idx) || 0 do
-      idx when is_integer(idx) and idx >= 0 and idx < 32 -> idx
-      _ -> nil
-    end
+    valid_idx(Map.get(Map.get(creature, :spawn_def) || %{}, :quest_checklist_idx) || 0)
   end
+
+  defp valid_idx(idx) when idx in 0..31, do: idx
+  defp valid_idx(_idx), do: nil
 
   @doc """
   Can the server read prerequisite `id` from a quest log alone (the condition types above,

@@ -146,6 +146,7 @@ defmodule BezgelorWorld.DesignedSpawns do
     }
     |> put_active_prop(e["active_prop_id"])
     |> put_gone_with(e["gone_with"])
+    |> put_checklist_of(e["checklist_of"])
     |> put_keep_height(e["role"], e["keep_height"])
     |> put_free_mode()
     |> put_mode(e["mode"])
@@ -243,6 +244,13 @@ defmodule BezgelorWorld.DesignedSpawns do
     do: Map.put(spawn_def, :gone_with, id)
 
   defp put_gone_with(spawn_def, _id), do: spawn_def
+
+  # An entry may belong to the unit of a checklist it stands at (`checklist_of`, that unit's Creature2): it has the
+  # QuestChecklistIdx of the nearest one (`BezgelorWorld.Quest.ChecklistIndex`), for its own gate and the client's to read.
+  defp put_checklist_of(spawn_def, id) when is_integer(id) and id > 0,
+    do: Map.put(spawn_def, :checklist_of, id)
+
+  defp put_checklist_of(spawn_def, _id), do: spawn_def
 
   # An entry may stand on a world prop of the client's map (`active_prop_id`, the prop's id): the
   # client draws the unit in place of that prop (`BezgelorWorld.PropBindings`), so a prop the
